@@ -803,6 +803,93 @@
         </div>
     </div>
 
+    <!-- ==================== EDIT TRANSACTION MODAL ==================== -->
+    <div id="modal-edit-transaction" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Editar Lançamento</span>
+                    <h3 class="font-editorial font-extrabold text-xl text-slate-900">Alterar Dados do Gasto</h3>
+                </div>
+                <button onclick="closeModal('modal-edit-transaction')" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveEditedTransaction(event)" class="space-y-3.5">
+                <input type="hidden" id="edit-tx-id">
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Responsável</label>
+                        <select id="edit-tx-owner" class="w-full px-3 py-2.5 rounded-xl bg-[#F9F7F1] border border-slate-200 text-xs font-bold">
+                            <option value="guilherme">Guilherme</option>
+                            <option value="ayla">Ayla</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Valor (R$)</label>
+                        <input type="number" step="0.01" id="edit-tx-amount" required class="w-full px-3 py-2 rounded-xl bg-[#F9F7F1] border border-slate-200 text-sm font-extrabold text-slate-900">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Data da Compra</label>
+                        <input type="date" id="edit-tx-date" onchange="updateEditBillingMonthHint()" required class="w-full px-3 py-2 rounded-xl bg-[#F9F7F1] border border-slate-200 text-xs font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Mês da Fatura / Competência</label>
+                        <input type="month" id="edit-tx-billing-month" required class="w-full px-3 py-2 rounded-xl bg-[#F9F7F1] border border-slate-200 text-xs font-bold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Descrição</label>
+                    <input type="text" id="edit-tx-desc" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F7F1] border border-slate-200 text-sm font-semibold">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Categoria</label>
+                        <select id="edit-tx-category" class="w-full px-3 py-2.5 rounded-xl bg-[#F9F7F1] border border-slate-200 text-xs font-bold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Tag (Opcional)</label>
+                        <input type="text" id="edit-tx-tag" placeholder="Ex: Casamento" class="w-full px-3 py-2 rounded-xl bg-[#F9F7F1] border border-slate-200 text-xs font-semibold">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Forma de Pagamento</label>
+                        <select id="edit-tx-method" onchange="toggleEditCardField()" class="w-full px-3 py-2.5 rounded-xl bg-[#F9F7F1] border border-slate-200 text-xs font-bold">
+                            <option value="pix">Pix / Débito</option>
+                            <option value="credit">Cartão de Crédito</option>
+                            <option value="cash">Dinheiro</option>
+                        </select>
+                    </div>
+                    <div id="edit-tx-card-wrap" class="hidden">
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Cartão de Crédito</label>
+                        <select id="edit-tx-card" onchange="updateEditBillingMonthHint()" class="w-full px-3 py-2.5 rounded-xl bg-[#F9F7F1] border border-slate-200 text-xs font-bold"></select>
+                    </div>
+                </div>
+
+                <div id="edit-tx-group-wrap" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+                    <label class="inline-flex items-center gap-2 font-semibold cursor-pointer">
+                        <input type="checkbox" id="edit-tx-apply-group" class="rounded text-emerald-700">
+                        <span>Aplicar novo valor, categoria e forma de pagamento a todas as parcelas desta compra</span>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('modal-edit-transaction')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#173326] hover:bg-[#224A38] text-white text-xs font-extrabold">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
@@ -1931,6 +2018,122 @@
             saveState();
         }
 
+        function openEditTransactionModal(id) {
+            const tx = (appState.transactions || []).find(t => t.id === id);
+            if (!tx) return;
+
+            document.getElementById('edit-tx-id').value = tx.id;
+            document.getElementById('edit-tx-owner').value = tx.owner || 'guilherme';
+            document.getElementById('edit-tx-amount').value = Number(tx.amount).toFixed(2);
+            document.getElementById('edit-tx-date').value = tx.date;
+            document.getElementById('edit-tx-billing-month').value = tx.billingMonth || tx.date.slice(0, 7);
+            document.getElementById('edit-tx-desc').value = tx.desc || '';
+            document.getElementById('edit-tx-tag').value = tx.tag || '';
+            document.getElementById('edit-tx-method').value = tx.method || 'pix';
+
+            const catSel = document.getElementById('edit-tx-category');
+            catSel.innerHTML = appState.categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+            if (![...catSel.options].some(o => o.value === tx.category)) {
+                catSel.innerHTML += `<option value="${tx.category}">${tx.category}</option>`;
+            }
+            catSel.value = tx.category;
+
+            const cardSel = document.getElementById('edit-tx-card');
+            cardSel.innerHTML = appState.cards.map(c => `<option value="${c.name}">${c.name} (Fecha dia ${c.closingDay})</option>`).join('');
+            if (tx.cardName && ![...cardSel.options].some(o => o.value === tx.cardName)) {
+                cardSel.innerHTML += `<option value="${tx.cardName}">${tx.cardName}</option>`;
+            }
+            if (tx.cardName) cardSel.value = tx.cardName;
+
+            const siblings = tx.groupId ? appState.transactions.filter(t => t.groupId === tx.groupId) : [];
+            const groupWrap = document.getElementById('edit-tx-group-wrap');
+            const applyGroupChk = document.getElementById('edit-tx-apply-group');
+            if (siblings.length > 1) {
+                groupWrap.classList.remove('hidden');
+                applyGroupChk.checked = false;
+            } else {
+                groupWrap.classList.add('hidden');
+                applyGroupChk.checked = false;
+            }
+
+            toggleEditCardField(false);
+            openModal('modal-edit-transaction');
+        }
+
+        function toggleEditCardField(recalcMonth = true) {
+            const method = document.getElementById('edit-tx-method').value;
+            document.getElementById('edit-tx-card-wrap').classList.toggle('hidden', method !== 'credit');
+            if (recalcMonth) updateEditBillingMonthHint();
+        }
+
+        function updateEditBillingMonthHint() {
+            const dateVal = document.getElementById('edit-tx-date').value;
+            const method = document.getElementById('edit-tx-method').value;
+            if (!dateVal) return;
+
+            if (method === 'credit') {
+                const cardName = document.getElementById('edit-tx-card').value;
+                const card = appState.cards.find(c => c.name === cardName) || { closingDay: 10 };
+                document.getElementById('edit-tx-billing-month').value = computeBillingStartMonth(dateVal, card.closingDay);
+            } else {
+                document.getElementById('edit-tx-billing-month').value = dateVal.slice(0, 7);
+            }
+        }
+
+        async function saveEditedTransaction(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-tx-id').value;
+            const tx = (appState.transactions || []).find(t => t.id === id);
+            if (!tx) return;
+
+            const newOwner = document.getElementById('edit-tx-owner').value;
+            const newAmount = parseFloat(document.getElementById('edit-tx-amount').value);
+            const newDate = document.getElementById('edit-tx-date').value;
+            const newBillingMonth = document.getElementById('edit-tx-billing-month').value || newDate.slice(0, 7);
+            const newDesc = document.getElementById('edit-tx-desc').value.trim();
+            const newCategory = document.getElementById('edit-tx-category').value;
+            const newTag = document.getElementById('edit-tx-tag').value.trim().replace(/^#/, '');
+            const newMethod = document.getElementById('edit-tx-method').value;
+            const newCardName = newMethod === 'credit' ? document.getElementById('edit-tx-card').value : '';
+            const applyGroup = document.getElementById('edit-tx-apply-group').checked;
+
+            if (!newAmount || newAmount <= 0 || !newDesc || !newDate) {
+                alert('Preencha valor, data e descrição corretamente.');
+                return;
+            }
+
+            if (applyGroup && tx.groupId) {
+                appState.transactions.forEach(item => {
+                    if (item.groupId === tx.groupId) {
+                        item.owner = newOwner;
+                        item.amount = newAmount;
+                        item.category = newCategory;
+                        item.tag = newTag;
+                        item.method = newMethod;
+                        item.cardName = newCardName;
+                        if (item.id === tx.id) {
+                            item.date = newDate;
+                            item.billingMonth = newBillingMonth;
+                            item.desc = newDesc;
+                        }
+                    }
+                });
+            } else {
+                tx.owner = newOwner;
+                tx.amount = newAmount;
+                tx.date = newDate;
+                tx.billingMonth = newBillingMonth;
+                tx.desc = newDesc;
+                tx.category = newCategory;
+                tx.tag = newTag;
+                tx.method = newMethod;
+                tx.cardName = newCardName;
+            }
+
+            closeModal('modal-edit-transaction');
+            await saveState();
+        }
+
         // --- MODALS ---
         function openModal(id) {
             const el = document.getElementById(id);
@@ -2054,6 +2257,9 @@
                     </div>
                     <div class="flex items-center gap-2.5 shrink-0">
                         <span class="text-sm font-extrabold text-slate-900 sensitive-val">${formatBRL(tx.amount)}</span>
+                        <button onclick="openEditTransactionModal('${tx.id}')" title="Editar lançamento" class="p-1.5 text-slate-400 hover:text-emerald-700 transition">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
                         <button onclick="deleteTransaction('${tx.id}')" title="Excluir" class="p-1.5 text-slate-400 hover:text-rose-600 transition">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         </button>
@@ -2385,6 +2591,10 @@
             prevWizardStep,
             nextWizardStep,
             deleteTransaction,
+            openEditTransactionModal,
+            toggleEditCardField,
+            updateEditBillingMonthHint,
+            saveEditedTransaction,
             openModal,
             closeModal,
             saveFirebaseConfig,
