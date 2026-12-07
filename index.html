@@ -180,12 +180,12 @@
                         <i data-lucide="eye" id="privacy-icon" class="w-4 h-4"></i>
                     </button>
 
-                    <button onclick="forceManualSync()" id="sync-status-pill" title="Status da Nuvem (clique para sincronizar ou configurar)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#10251B] hover:bg-[#1A3829] border border-emerald-700/60 text-xs font-semibold text-emerald-300 transition">
+                    <button onclick="forceManualSync()" id="sync-status-pill" title="Status da Nuvem (clique para sincronizar)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#10251B] hover:bg-[#1A3829] border border-emerald-700/60 text-xs font-semibold text-emerald-300 transition">
                         <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
                         <span id="sync-status-text">Nuvem Ativa</span>
                     </button>
 
-                    <button onclick="openModal('modal-firebase-setup')" title="Configurações & Nuvem" class="p-2 rounded-xl bg-[#1F4232] hover:bg-[#285440] border border-[#32644D] text-emerald-100 transition">
+                    <button onclick="openModal('modal-firebase-setup')" title="Configurações, Nuvem & Backup" class="p-2 rounded-xl bg-[#1F4232] hover:bg-[#285440] border border-[#32644D] text-emerald-100 transition">
                         <i data-lucide="settings" class="w-4 h-4"></i>
                     </button>
 
@@ -824,18 +824,41 @@
         </div>
     </div>
 
-    <!-- ==================== FIREBASE & SECURITY MODAL ==================== -->
+    <!-- ==================== FIREBASE, BACKUP & SECURITY MODAL ==================== -->
     <div id="modal-firebase-setup" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between">
-                <h3 class="font-editorial font-extrabold text-xl text-slate-900">Configurar Firebase & Nuvem</h3>
+                <h3 class="font-editorial font-extrabold text-xl text-slate-900">Nuvem, Backup & Segurança</h3>
                 <button onclick="closeModal('modal-firebase-setup')" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
-            <p class="text-xs text-slate-600">O projeto <strong>nossa-grana-3f3a9</strong> já está pré-configurado! Caso queira sobrescrever a chave neste aparelho, cole abaixo.</p>
-            <textarea id="firebase-config-textarea" rows="6" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..."}' class="w-full p-3 rounded-2xl bg-[#F9F7F1] border border-slate-200 font-mono text-xs"></textarea>
-            <div class="flex items-center justify-between gap-2">
-                <button type="button" onclick="clearFirebaseConfig()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Restaurar Padrão</button>
-                <button type="button" onclick="saveFirebaseConfig()" class="px-5 py-2.5 rounded-xl bg-[#173326] text-white text-xs font-extrabold">Salvar & Sincronizar</button>
+
+            <!-- Backup & Restore Section -->
+            <div class="p-4 rounded-2xl bg-[#EAF7F0] border border-[#CBEAD9] space-y-2.5">
+                <div class="flex items-center gap-2 text-xs font-extrabold text-emerald-950">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i>
+                    <span>Proteção de Histórico & Cópia de Segurança (JSON)</span>
+                </div>
+                <p class="text-[11px] text-emerald-900/80">Seus lançamentos ficam salvos na nuvem e protegidos contra sobrescrita ao atualizar o site. Você também pode baixar ou restaurar um backup manual a qualquer momento:</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <button type="button" onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-[#173326] hover:bg-[#224A38] text-white text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="download" class="w-3.5 h-3.5 text-[#F4D078]"></i>
+                        <span>Baixar Backup (.json)</span>
+                    </button>
+                    <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-emerald-300 text-emerald-950 text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="upload" class="w-3.5 h-3.5 text-emerald-700"></i>
+                        <span>Restaurar Backup (.json)</span>
+                        <input type="file" accept="application/json" class="hidden" onchange="importBackupJSON(event)">
+                    </label>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-3 space-y-2">
+                <p class="text-xs text-slate-600">O projeto <strong>nossa-grana-3f3a9</strong> já está pré-configurado! Caso queira sobrescrever a chave neste aparelho, cole abaixo.</p>
+                <textarea id="firebase-config-textarea" rows="5" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..."}' class="w-full p-3 rounded-2xl bg-[#F9F7F1] border border-slate-200 font-mono text-xs"></textarea>
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" onclick="clearFirebaseConfig()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Restaurar Padrão</button>
+                    <button type="button" onclick="saveFirebaseConfig()" class="px-5 py-2.5 rounded-xl bg-[#173326] text-white text-xs font-extrabold">Salvar & Sincronizar</button>
+                </div>
             </div>
         </div>
     </div>
@@ -957,8 +980,9 @@
             measurementId: "G-CTGM243T42"
         };
 
-        // --- GLOBAL STATE ---
+        // --- GLOBAL STATE (CANONICAL STORAGE KEY - NEVER CHANGE) ---
         const STORAGE_KEY = 'nossagrana_state_v2';
+        const LEGACY_STORAGE_KEYS = ['nossagrana_state_v1', 'nossoplano_state_v2', 'nossoplano_state_v1'];
         const FB_CFG_KEY = 'nossagrana_fb_config_v2';
         const SESSION_KEY = 'nossagrana_session_v2';
         const LOCAL_USERS_KEY = 'nossagrana_local_users_v2';
@@ -1036,9 +1060,58 @@
             };
         }
 
+        function hasMeaningfulData(st) {
+            if (!st || typeof st !== 'object') return false;
+            return (Array.isArray(st.transactions) && st.transactions.length > 0)
+                || (Array.isArray(st.recurringRules) && st.recurringRules.length > 0)
+                || (Array.isArray(st.extraIncomes) && st.extraIncomes.length > 0)
+                || Number(st.updatedAt || 0) > 0;
+        }
+
+        function mergeFinancialStates(remote, local) {
+            const base = getDefaultState();
+            const r = remote || {};
+            const l = local || {};
+
+            const txMap = new Map();
+            (Array.isArray(r.transactions) ? r.transactions : []).forEach(t => { if (t?.id) txMap.set(t.id, t); });
+            (Array.isArray(l.transactions) ? l.transactions : []).forEach(t => { if (t?.id && !txMap.has(t.id)) txMap.set(t.id, t); });
+
+            const recMap = new Map();
+            (Array.isArray(r.recurringRules) ? r.recurringRules : []).forEach(rule => { if (rule?.id) recMap.set(rule.id, rule); });
+            (Array.isArray(l.recurringRules) ? l.recurringRules : []).forEach(rule => { if (rule?.id && !recMap.has(rule.id)) recMap.set(rule.id, rule); });
+
+            const extraMap = new Map();
+            (Array.isArray(r.extraIncomes) ? r.extraIncomes : []).forEach(inc => { if (inc?.id) extraMap.set(inc.id, inc); });
+            (Array.isArray(l.extraIncomes) ? l.extraIncomes : []).forEach(inc => { if (inc?.id && !extraMap.has(inc.id)) extraMap.set(inc.id, inc); });
+
+            return {
+                ...base,
+                ...l,
+                ...r,
+                updatedAt: Math.max(Number(r.updatedAt || 0), Number(l.updatedAt || 0)),
+                monthlyIncomes: { ...(l.monthlyIncomes || {}), ...(r.monthlyIncomes || {}) },
+                cards: Array.isArray(r.cards) && r.cards.length ? r.cards : (l.cards || base.cards),
+                categories: Array.isArray(r.categories) && r.categories.length ? r.categories : (l.categories || base.categories),
+                recurringRules: Array.from(recMap.values()),
+                extraIncomes: Array.from(extraMap.values()),
+                transactions: Array.from(txMap.values())
+            };
+        }
+
         function loadState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
+                let raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    for (const legacyKey of LEGACY_STORAGE_KEYS) {
+                        const legacyVal = localStorage.getItem(legacyKey);
+                        if (legacyVal) {
+                            raw = legacyVal;
+                            localStorage.setItem(STORAGE_KEY, legacyVal);
+                            break;
+                        }
+                    }
+                }
                 if (!raw) return getDefaultState();
                 const parsed = JSON.parse(raw);
                 return { ...getDefaultState(), ...parsed };
@@ -1053,8 +1126,36 @@
             appState.updatedAt = Date.now();
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             if (!skipCloud && sharedDocRef && cloudReadyForWrites && !isRemoteUpdate) {
-                setDoc(sharedDocRef, appState).catch(err => console.warn('Erro ao salvar na nuvem:', err));
+                setDoc(sharedDocRef, appState, { merge: true }).catch(err => console.warn('Erro ao salvar na nuvem:', err));
             }
+        }
+
+        function exportBackupJSON() {
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `nossa-grana-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        async function importBackupJSON(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                if (!parsed || typeof parsed !== 'object') throw new Error('Arquivo inválido');
+                appState = mergeFinancialStates(parsed, appState);
+                cloudReadyForWrites = true;
+                saveState(false);
+                renderAll();
+                closeModal('modal-firebase-setup');
+            } catch (e) {
+                console.warn('Erro ao importar backup:', e);
+            }
+            event.target.value = '';
         }
 
         // --- FORMATTING & DATE HELPERS ---
@@ -1311,7 +1412,7 @@
             document.getElementById('auth-screen').classList.remove('hidden');
         }
 
-        // --- FIREBASE INITIALIZATION & REALTIME SYNC ---
+        // --- FIREBASE INITIALIZATION & REALTIME SYNC (PROTECTED AGAINST OVERWRITE) ---
         function getActiveFirebaseConfig() {
             try {
                 const custom = localStorage.getItem(FB_CFG_KEY);
@@ -1351,28 +1452,41 @@
 
         async function startFirestoreRealtimeSync() {
             if (!db || !sharedDocRef) return;
+            cloudReadyForWrites = false;
             updateSyncBadge('Sincronizando...', 'amber');
             try {
                 const snap = await getDoc(sharedDocRef);
                 if (snap.exists()) {
                     const remote = snap.data();
                     isRemoteUpdate = true;
-                    appState = { ...getDefaultState(), ...remote };
+                    // Always preserve remote history and merge any un-synced local items without overwriting
+                    appState = hasMeaningfulData(appState)
+                        ? mergeFinancialStates(remote, appState)
+                        : { ...getDefaultState(), ...remote };
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
                     isRemoteUpdate = false;
                     renderAll();
-                } else {
+                    cloudReadyForWrites = true;
+                    // Push merged items back only if local had extra records not present in remote
+                    if ((appState.transactions?.length || 0) > (remote.transactions?.length || 0)
+                        || (appState.recurringRules?.length || 0) > (remote.recurringRules?.length || 0)) {
+                        saveState(false);
+                    }
+                } else if (hasMeaningfulData(appState)) {
+                    // Remote doc doesn't exist yet, safely initialize it with local data
                     cloudReadyForWrites = true;
                     saveState(false);
+                } else {
+                    // Both remote and local are brand-new: enable writes only when user makes first action
+                    cloudReadyForWrites = true;
                 }
-                cloudReadyForWrites = true;
                 updateSyncBadge('Nuvem Ativa', 'emerald');
 
                 if (unsubscribeSnapshot) unsubscribeSnapshot();
                 unsubscribeSnapshot = onSnapshot(sharedDocRef, (docSnap) => {
                     if (!docSnap.exists()) return;
                     const remote = docSnap.data();
-                    if ((remote.updatedAt || 0) > (appState.updatedAt || 0)) {
+                    if ((remote.updatedAt || 0) >= (appState.updatedAt || 0)) {
                         isRemoteUpdate = true;
                         appState = { ...getDefaultState(), ...remote };
                         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
@@ -2583,6 +2697,8 @@
             forceManualSync,
             saveFirebaseConfig,
             clearFirebaseConfig,
+            exportBackupJSON,
+            importBackupJSON,
             renderTransactionsTab
         });
 
