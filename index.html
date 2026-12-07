@@ -66,8 +66,8 @@
                         <p class="text-xs text-[#F4D078] font-medium">Guilherme & Ayla • Acesso Protegido</p>
                     </div>
                 </div>
-                <span id="auth-cloud-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-300 border border-amber-700/50">
-                    Modo Local
+                <span id="auth-cloud-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50">
+                    Firebase Ativo
                 </span>
             </div>
 
@@ -180,9 +180,9 @@
                         <i data-lucide="eye" id="privacy-icon" class="w-4 h-4"></i>
                     </button>
 
-                    <button onclick="forceManualSync()" id="sync-status-pill" title="Status da Nuvem (clique para sincronizar ou configurar)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#10251B] hover:bg-[#1A3829] border border-amber-600/50 text-xs font-semibold text-amber-300 transition">
-                        <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span id="sync-status-text">Modo Local (Conectar)</span>
+                    <button onclick="forceManualSync()" id="sync-status-pill" title="Status da Nuvem (clique para sincronizar ou configurar)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#10251B] hover:bg-[#1A3829] border border-emerald-700/60 text-xs font-semibold text-emerald-300 transition">
+                        <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="sync-status-text">Nuvem Ativa</span>
                     </button>
 
                     <button onclick="openModal('modal-firebase-setup')" title="Configurações & Nuvem" class="p-2 rounded-xl bg-[#1F4232] hover:bg-[#285440] border border-[#32644D] text-emerald-100 transition">
@@ -794,11 +794,11 @@
                 <h3 class="font-editorial font-extrabold text-xl text-slate-900">Configurar Firebase & Nuvem</h3>
                 <button onclick="closeModal('modal-firebase-setup')" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
-            <p class="text-xs text-slate-600">Cole o objeto <code class="bg-slate-100 px-1 rounded">firebaseConfig</code> do seu projeto Firebase para ativar login seguro por e-mail e sincronização automática em tempo real entre Guilherme e Ayla.</p>
+            <p class="text-xs text-slate-600">O projeto <strong>nossa-grana-3f3a9</strong> já está pré-configurado! Caso queira sobrescrever a chave neste aparelho, cole abaixo.</p>
             <textarea id="firebase-config-textarea" rows="6" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..."}' class="w-full p-3 rounded-2xl bg-[#F9F7F1] border border-slate-200 font-mono text-xs"></textarea>
             <div class="flex items-center justify-between gap-2">
-                <button type="button" onclick="clearFirebaseConfig()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">Desconectar Nuvem</button>
-                <button type="button" onclick="saveFirebaseConfig()" class="px-5 py-2.5 rounded-xl bg-[#173326] text-white text-xs font-extrabold">Conectar & Sincronizar</button>
+                <button type="button" onclick="clearFirebaseConfig()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Restaurar Padrão</button>
+                <button type="button" onclick="saveFirebaseConfig()" class="px-5 py-2.5 rounded-xl bg-[#173326] text-white text-xs font-extrabold">Salvar & Sincronizar</button>
             </div>
         </div>
     </div>
@@ -822,8 +822,16 @@
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // OPCIONAL: Cole aqui o seu firebaseConfig antes de subir no GitHub para conectar automaticamente em todos os aparelhos:
-        const EMBEDDED_FIREBASE_CONFIG = null;
+        // Credenciais embutidas do projeto Nossa Grana (Firebase)
+        const EMBEDDED_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyDIe5yUMdl75RIAeU3Rd-dUSWrN3J5lld4",
+            authDomain: "nossa-grana-3f3a9.firebaseapp.com",
+            projectId: "nossa-grana-3f3a9",
+            storageBucket: "nossa-grana-3f3a9.firebasestorage.app",
+            messagingSenderId: "1037145263285",
+            appId: "1:1037145263285:web:eb6e444a8a951f63f302fc",
+            measurementId: "G-CTGM243T42"
+        };
 
         // --- GLOBAL STATE ---
         const STORAGE_KEY = 'nossagrana_state_v2';
@@ -869,7 +877,6 @@
             futureCommitment: null
         };
 
-        // --- CRYPTO SHA-256 FOR LOCAL SECURITY ---
         async function hashPassword(text) {
             const enc = new TextEncoder().encode('nossagrana_salt_' + text);
             const buf = await crypto.subtle.digest('SHA-256', enc);
@@ -1144,6 +1151,8 @@
             const braceEnd = cleaned.lastIndexOf('}');
             if (braceStart !== -1 && braceEnd !== -1 && braceEnd > braceStart) {
                 cleaned = cleaned.slice(braceStart, braceEnd + 1);
+            } else if (cleaned.includes('apiKey')) {
+                cleaned = '{' + cleaned.replace(/,\s*$/, '') + '}';
             }
             try {
                 return JSON.parse(cleaned);
@@ -1173,7 +1182,6 @@
                     renderAll();
                     isRemoteUpdate = false;
                 } else {
-                    // Documento ainda não existe na nuvem: inicializa com o estado atual
                     cloudReadyForWrites = true;
                     await saveState();
                 }
@@ -1209,17 +1217,25 @@
         }
 
         function initFirebaseSync() {
-            let cfg = EMBEDDED_FIREBASE_CONFIG;
+            let cfg = null;
+            const rawCfg = localStorage.getItem(FB_CFG_KEY);
+            if (rawCfg) {
+                try {
+                    const parsed = JSON.parse(rawCfg);
+                    // Limpa automaticamente se houver a chave antiga digitada com "1" no lugar de "l"
+                    if (parsed && parsed.apiKey && parsed.apiKey.includes('UMd175')) {
+                        localStorage.removeItem(FB_CFG_KEY);
+                    } else if (parsed && parsed.apiKey && parsed.projectId) {
+                        cfg = parsed;
+                    }
+                } catch (_) { cfg = null; }
+            }
             if (!cfg) {
-                const rawCfg = localStorage.getItem(FB_CFG_KEY);
-                if (rawCfg) {
-                    try { cfg = JSON.parse(rawCfg); } catch (_) { cfg = null; }
-                }
+                cfg = EMBEDDED_FIREBASE_CONFIG;
             }
 
             if (!cfg || !cfg.apiKey || !cfg.projectId) {
                 updateCloudStatusUI('local');
-                // Modo local: exige sessão explicitamente validada
                 const savedSession = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
                 if (savedSession && savedSession.verifiedLocal) {
                     loggedUser = savedSession;
@@ -1238,7 +1254,6 @@
                 hasRealFirebaseAuth = true;
                 updateCloudStatusUI('connected');
 
-                // Escuta oficial de autenticação do Firebase: nunca libera sem sessão real e e-mail verificado
                 onAuthStateChanged(auth, (user) => {
                     if (user && user.emailVerified) {
                         const savedProfile = localStorage.getItem('nossagrana_profile_' + user.uid) || selectedAuthProfile;
@@ -1346,7 +1361,6 @@
                 return;
             }
 
-            // --- FIREBASE AUTHENTICATION ---
             if (hasRealFirebaseAuth && auth) {
                 if (authMode === 'reset') {
                     try {
@@ -1381,7 +1395,6 @@
                     return;
                 }
 
-                // Login
                 try {
                     const cred = await signInWithEmailAndPassword(auth, email, password);
                     localStorage.setItem('nossagrana_profile_' + cred.user.uid, selectedAuthProfile);
@@ -1391,14 +1404,12 @@
                         showAuthFeedback('Seu e-mail ainda não foi confirmado. Verifique sua caixa de entrada.');
                         return;
                     }
-                    // onAuthStateChanged cuidará da liberação automática
                 } catch (err) {
                     showAuthFeedback('E-mail ou senha incorretos.');
                 }
                 return;
             }
 
-            // --- LOCAL STRICT HASHED AUTHENTICATION (WHEN FIREBASE NOT CONNECTED YET) ---
             const localUsers = JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || '{}');
 
             if (authMode === 'reset') {
@@ -1424,7 +1435,6 @@
                 return;
             }
 
-            // Modo Local - Login
             const record = localUsers[selectedAuthProfile];
             if (!record) {
                 showAuthFeedback(`Nenhuma senha cadastrada ainda para ${selectedAuthProfile === 'ayla' ? 'Ayla' : 'Guilherme'}. Clique na aba "Criar Conta" acima para definir sua senha.`);
@@ -1926,7 +1936,7 @@
             const el = document.getElementById(id);
             if (el) el.classList.remove('hidden');
             if (id === 'modal-firebase-setup') {
-                document.getElementById('firebase-config-textarea').value = localStorage.getItem(FB_CFG_KEY) || '';
+                document.getElementById('firebase-config-textarea').value = localStorage.getItem(FB_CFG_KEY) || JSON.stringify(EMBEDDED_FIREBASE_CONFIG, null, 2);
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
