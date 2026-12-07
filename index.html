@@ -63,10 +63,10 @@
                     </div>
                     <div>
                         <h1 class="font-editorial font-extrabold text-2xl tracking-tight text-white">Nossa Grana</h1>
-                        <p class="text-xs text-[#F4D078] font-medium">Guilherme & Ayla • Gestão Familiar</p>
+                        <p class="text-xs text-[#F4D078] font-medium">Guilherme & Ayla • Acesso Protegido</p>
                     </div>
                 </div>
-                <span id="auth-cloud-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50">
+                <span id="auth-cloud-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-300 border border-amber-700/50">
                     Modo Local
                 </span>
             </div>
@@ -86,14 +86,14 @@
                         <span class="w-8 h-8 rounded-xl bg-slate-900 text-[#F4D078] font-extrabold text-xs flex items-center justify-center shrink-0">G</span>
                         <div>
                             <div class="text-sm font-bold leading-tight">Guilherme</div>
-                            <div class="text-[10px] text-emerald-200/75">Celular / Web</div>
+                            <div class="text-[10px] text-emerald-200/75">Perfil Pessoal</div>
                         </div>
                     </button>
                     <button type="button" id="profile-btn-ayla" onclick="selectAuthProfile('ayla')" class="flex items-center gap-2.5 p-3 rounded-2xl border-2 border-[#2A5440] bg-[#142C20] text-emerald-100/80 hover:border-emerald-600 transition text-left">
                         <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">A</span>
                         <div>
                             <div class="text-sm font-bold leading-tight">Ayla</div>
-                            <div class="text-[10px] text-emerald-200/75">Celular / Web</div>
+                            <div class="text-[10px] text-emerald-200/75">Perfil Pessoal</div>
                         </div>
                     </button>
                 </div>
@@ -107,7 +107,7 @@
                 </div>
 
                 <div id="auth-password-group">
-                    <label class="block text-xs font-semibold text-emerald-100 mb-1">Senha (ou PIN numérico)</label>
+                    <label class="block text-xs font-semibold text-emerald-100 mb-1">Senha (mínimo 6 caracteres)</label>
                     <input type="password" id="auth-password" placeholder="••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-[#10241A] border border-[#2D5A44] text-white placeholder-emerald-200/40 text-sm focus:outline-none focus:border-[#F4D078]">
                 </div>
 
@@ -119,7 +119,7 @@
                 <div id="auth-feedback" class="hidden text-xs p-3 rounded-xl"></div>
 
                 <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-[#F4D078] hover:bg-[#e8c160] text-[#12291E] font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
-                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
                     <span>Entrar no Nossa Grana</span>
                 </button>
             </form>
@@ -127,7 +127,7 @@
             <!-- Email Verification Notice -->
             <div id="auth-verify-box" class="hidden mt-4 p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-100 text-xs space-y-2">
                 <p class="font-semibold">Confirmação de e-mail pendente!</p>
-                <p>Enviamos um link de confirmação para sua caixa de entrada. Clique no link e depois toque em verificar.</p>
+                <p>Enviamos um link de verificação para sua caixa de entrada. Clique no link e depois toque em verificar.</p>
                 <div class="flex gap-2 pt-1">
                     <button type="button" onclick="resendVerificationEmail()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs">Reenviar E-mail</button>
                     <button type="button" onclick="reloadVerificationStatus()" class="px-3 py-1.5 rounded-lg bg-white/15 text-white font-bold text-xs">Já Confirmei</button>
@@ -139,7 +139,9 @@
                     <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
                     <span>Configurar GitHub/Firebase</span>
                 </button>
-                <button type="button" onclick="quickDemoLogin()" class="hover:text-white underline">Acesso Rápido Demo</button>
+                <span class="text-[11px] text-emerald-200/50 flex items-center gap-1">
+                    <i data-lucide="lock" class="w-3 h-3"></i> Acesso Restrito
+                </span>
             </div>
         </div>
     </div>
@@ -147,7 +149,7 @@
     <!-- ==================== MAIN APP SHELL ==================== -->
     <div id="app-shell" class="hidden min-h-screen flex flex-col">
 
-        <!-- Top Dark Forest Header (Matching Reference Layout) -->
+        <!-- Top Dark Forest Header -->
         <header class="bg-[#173326] text-white sticky top-0 z-30 border-b border-[#254B39] shadow-sm">
             <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-3">
                 <!-- Brand Logo + Title -->
@@ -157,7 +159,9 @@
                     </div>
                     <div>
                         <span class="font-editorial font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">Nossa Grana</span>
-                        <span class="text-[11px] font-semibold text-[#F4D078] tracking-wide block mt-0.5">Guilherme & Ayla</span>
+                        <span class="text-[11px] font-semibold text-[#F4D078] tracking-wide block mt-0.5">
+                            Logado como: <strong id="header-logged-name">Guilherme</strong>
+                        </span>
                     </div>
                 </button>
 
@@ -172,21 +176,16 @@
 
                 <!-- Right Controls -->
                 <div class="flex items-center gap-2">
-                    <button onclick="toggleAppViewMode()" id="btn-toggle-mobile-mode" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1F4232] hover:bg-[#285440] border border-[#32644D] text-xs font-bold text-emerald-50 transition">
-                        <i data-lucide="smartphone" class="w-3.5 h-3.5 text-[#F4D078]"></i>
-                        <span class="hidden sm:inline">Abrir App Celular</span>
-                    </button>
-
                     <button onclick="togglePrivacyMode()" id="btn-privacy" title="Ocultar/Mostrar Valores" class="p-2 rounded-xl bg-[#1F4232] hover:bg-[#285440] border border-[#32644D] text-emerald-100 transition">
                         <i data-lucide="eye" id="privacy-icon" class="w-4 h-4"></i>
                     </button>
 
-                    <div id="sync-status-pill" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#10251B] border border-[#244937] text-xs font-semibold text-emerald-300">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span id="sync-status-text">Nuvem Ativa</span>
-                    </div>
+                    <button onclick="forceManualSync()" id="sync-status-pill" title="Status da Nuvem (clique para sincronizar ou configurar)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#10251B] hover:bg-[#1A3829] border border-amber-600/50 text-xs font-semibold text-amber-300 transition">
+                        <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span id="sync-status-text">Modo Local (Conectar)</span>
+                    </button>
 
-                    <button onclick="openModal('modal-firebase-setup')" title="Configurações & Senhas" class="p-2 rounded-xl bg-[#1F4232] hover:bg-[#285440] border border-[#32644D] text-emerald-100 transition">
+                    <button onclick="openModal('modal-firebase-setup')" title="Configurações & Nuvem" class="p-2 rounded-xl bg-[#1F4232] hover:bg-[#285440] border border-[#32644D] text-emerald-100 transition">
                         <i data-lucide="settings" class="w-4 h-4"></i>
                     </button>
 
@@ -196,7 +195,7 @@
                 </div>
             </div>
 
-            <!-- Mobile Bottom/Sub Navigation Bar -->
+            <!-- Mobile Sub Navigation Bar -->
             <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar px-4 py-2 bg-[#12291E] border-t border-[#224434]">
                 <button onclick="switchTab('dashboard')" id="mnav-dashboard" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#26523E] text-white shrink-0">Visão Geral</button>
                 <button onclick="switchTab('transactions')" id="mnav-transactions" class="px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-100/75 shrink-0">Extrato</button>
@@ -206,54 +205,10 @@
             </div>
         </header>
 
-        <!-- ==================== MOBILE POCKET MODE ==================== -->
-        <div id="mobile-pocket-view" class="hidden flex-1 max-w-md mx-auto w-full px-4 py-5 space-y-4">
-            <div class="bg-[#173326] text-white rounded-3xl p-5 shadow-lg border border-[#27513E]">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-2.5">
-                        <img data-app-logo alt="Nossa Grana" class="w-9 h-9 rounded-xl border border-[#F4D078]/40">
-                        <div>
-                            <div class="text-xs text-[#F4D078] font-bold uppercase tracking-wider">Celular • <span id="mobile-logged-name">Guilherme</span></div>
-                            <div class="text-sm font-bold text-white" id="mobile-month-label">novembro de 2026</div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <button onclick="changeMonth(-1)" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-                        <button onclick="changeMonth(1)" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3 mt-4">
-                    <div class="bg-[#10241A] rounded-2xl p-3.5 border border-[#244A38]">
-                        <div class="text-[10px] uppercase tracking-wider text-emerald-200/70 font-bold">Meu Gasto no Mês</div>
-                        <div id="mobile-user-spent" class="text-xl font-extrabold text-white mt-1 sensitive-val">R$ 0,00</div>
-                    </div>
-                    <div class="bg-[#10241A] rounded-2xl p-3.5 border border-[#244A38]">
-                        <div class="text-[10px] uppercase tracking-wider text-emerald-200/70 font-bold">Saldo Livre Casal</div>
-                        <div id="mobile-couple-balance" class="text-xl font-extrabold text-[#F4D078] mt-1 sensitive-val">R$ 0,00</div>
-                    </div>
-                </div>
-
-                <button onclick="openExpenseWizard()" class="w-full mt-4 py-4 rounded-2xl bg-[#F4D078] hover:bg-[#e8c160] text-[#12291E] font-extrabold text-base shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.99]">
-                    <i data-lucide="plus-circle" class="w-5 h-5"></i>
-                    <span>Lançar Gasto Agora</span>
-                </button>
-            </div>
-
-            <!-- Recent User Transactions in Mobile Mode -->
-            <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs">
-                <div class="flex items-center justify-between mb-3">
-                    <h3 class="font-display font-bold text-sm text-slate-900">Meus Lançamentos no Mês</h3>
-                    <button onclick="toggleAppViewMode()" class="text-xs font-bold text-emerald-700 hover:underline">Ver Painel Completo</button>
-                </div>
-                <div id="mobile-recent-list" class="space-y-2.5"></div>
-            </div>
-        </div>
-
         <!-- ==================== WEB EXECUTIVE DASHBOARD ==================== -->
         <main id="web-main-view" class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 py-6 space-y-6">
 
-            <!-- Executive Control Hero Card (Matching Reference Image) -->
+            <!-- Executive Control Hero Card -->
             <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                 <div class="flex items-center gap-4">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shadow-md border border-amber-200/70 shrink-0 bg-[#194435]">
@@ -271,11 +226,19 @@
 
                 <!-- Right Action Bar -->
                 <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Enlarged Primary CTA on Mobile -->
+                    <button onclick="openExpenseWizard()" class="w-full sm:w-auto order-first sm:order-last flex items-center justify-center gap-2 px-5 py-4 sm:py-2 sm:px-4 rounded-2xl sm:rounded-xl bg-[#173326] hover:bg-[#214735] text-white text-base sm:text-xs font-extrabold shadow-md sm:shadow-sm transition active:scale-[0.99]">
+                        <i data-lucide="plus-circle" class="w-5 h-5 sm:w-4 sm:h-4 text-[#F4D078]"></i>
+                        <span>Novo Lançamento</span>
+                    </button>
+
                     <!-- Month Selector -->
-                    <div class="flex items-center gap-2 bg-[#F9F7F1] border border-slate-200 rounded-xl px-3 py-2">
+                    <div class="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto bg-[#F9F7F1] border border-slate-200 rounded-xl px-3 py-2">
                         <button onclick="changeMonth(-1)" class="text-slate-500 hover:text-slate-900"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-                        <i data-lucide="calendar" class="w-4 h-4 text-slate-600"></i>
-                        <span id="current-month-display" class="text-xs sm:text-sm font-bold text-slate-800 capitalize min-w-[125px] text-center">novembro de 2026</span>
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="calendar" class="w-4 h-4 text-slate-600"></i>
+                            <span id="current-month-display" class="text-xs sm:text-sm font-bold text-slate-800 capitalize min-w-[125px] text-center">dezembro de 2026</span>
+                        </div>
                         <button onclick="changeMonth(1)" class="text-slate-500 hover:text-slate-900"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
                     </div>
 
@@ -296,18 +259,13 @@
                         <i data-lucide="tag" class="w-3.5 h-3.5 text-[#F4D078]"></i>
                         <span>Categorias</span>
                     </button>
-
-                    <button onclick="openExpenseWizard()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#173326] hover:bg-[#214735] text-white text-xs font-extrabold shadow-sm transition">
-                        <i data-lucide="plus-circle" class="w-4 h-4 text-[#F4D078]"></i>
-                        <span>Novo Lançamento</span>
-                    </button>
                 </div>
             </div>
 
             <!-- ==================== TAB: DASHBOARD (VISÃO GERAL) ==================== -->
             <section id="tab-dashboard" class="space-y-6">
 
-                <!-- Row 1: Monthly Income Cards (Matching Reference) -->
+                <!-- Row 1: Monthly Income Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <!-- Renda Guilherme -->
                     <div class="bg-white rounded-2xl border border-slate-200/80 p-5 flex items-center justify-between stat-card">
@@ -343,7 +301,7 @@
                         </button>
                     </div>
 
-                    <!-- Renda Mensal Combinada (Dark Forest Card) -->
+                    <!-- Renda Mensal Combinada -->
                     <div class="bg-[#1C3D2E] text-white rounded-2xl p-5 flex items-center justify-between shadow-sm stat-card">
                         <div>
                             <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-200/80">
@@ -359,7 +317,7 @@
                     </div>
                 </div>
 
-                <!-- Payslip PDF Banner (Matching Reference) -->
+                <!-- Payslip PDF Banner -->
                 <div class="bg-[#EAF7F0] border border-[#CBEAD9] rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5 text-xs sm:text-sm text-emerald-950">
                         <i data-lucide="file-text" class="w-4 h-4 text-emerald-700 shrink-0"></i>
@@ -425,7 +383,7 @@
                     </div>
                 </div>
 
-                <!-- Row 3: Charts Grid (Same Analytical Charts) -->
+                <!-- Row 3: Charts Grid -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                     <!-- Category Donut Chart -->
                     <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
@@ -836,10 +794,10 @@
                 <h3 class="font-editorial font-extrabold text-xl text-slate-900">Configurar Firebase & Nuvem</h3>
                 <button onclick="closeModal('modal-firebase-setup')" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
-            <p class="text-xs text-slate-600">Cole o objeto JSON <code class="bg-slate-100 px-1 rounded">firebaseConfig</code> do seu projeto Firebase para ativar login por e-mail e sincronização em tempo real entre Guilherme e Ayla.</p>
+            <p class="text-xs text-slate-600">Cole o objeto <code class="bg-slate-100 px-1 rounded">firebaseConfig</code> do seu projeto Firebase para ativar login seguro por e-mail e sincronização automática em tempo real entre Guilherme e Ayla.</p>
             <textarea id="firebase-config-textarea" rows="6" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..."}' class="w-full p-3 rounded-2xl bg-[#F9F7F1] border border-slate-200 font-mono text-xs"></textarea>
             <div class="flex items-center justify-between gap-2">
-                <button type="button" onclick="clearFirebaseConfig()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">Usar Modo Local</button>
+                <button type="button" onclick="clearFirebaseConfig()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">Desconectar Nuvem</button>
                 <button type="button" onclick="saveFirebaseConfig()" class="px-5 py-2.5 rounded-xl bg-[#173326] text-white text-xs font-extrabold">Conectar & Sincronizar</button>
             </div>
         </div>
@@ -849,6 +807,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
             getAuth,
+            onAuthStateChanged,
             signInWithEmailAndPassword,
             createUserWithEmailAndPassword,
             sendEmailVerification,
@@ -858,24 +817,28 @@
         import {
             getFirestore,
             doc,
+            getDoc,
             setDoc,
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+        // OPCIONAL: Cole aqui o seu firebaseConfig antes de subir no GitHub para conectar automaticamente em todos os aparelhos:
+        const EMBEDDED_FIREBASE_CONFIG = null;
+
         // --- GLOBAL STATE ---
-        const STORAGE_KEY = 'nossagrana_state_v1';
-        const FB_CFG_KEY = 'nossagrana_fb_config_v1';
-        const SESSION_KEY = 'nossagrana_session_v1';
+        const STORAGE_KEY = 'nossagrana_state_v2';
+        const FB_CFG_KEY = 'nossagrana_fb_config_v2';
+        const SESSION_KEY = 'nossagrana_session_v2';
+        const LOCAL_USERS_KEY = 'nossagrana_local_users_v2';
 
         let currentMonth = new Date().toISOString().slice(0, 7);
         let currentTab = 'dashboard';
         let dashboardUserFilter = 'all';
         let privacyMode = false;
-        let mobilePocketMode = false;
 
         let authMode = 'login';
         let selectedAuthProfile = 'guilherme';
-        let loggedUser = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+        let loggedUser = null;
 
         let wizardStep = 1;
         let wizardData = {
@@ -895,6 +858,7 @@
         let pendingUnverifiedUser = null;
         let sharedDocRef = null;
         let isRemoteUpdate = false;
+        let cloudReadyForWrites = false;
         let unsubscribeSnapshot = null;
 
         let charts = {
@@ -904,6 +868,13 @@
             monthlyTrend: null,
             futureCommitment: null
         };
+
+        // --- CRYPTO SHA-256 FOR LOCAL SECURITY ---
+        async function hashPassword(text) {
+            const enc = new TextEncoder().encode('nossagrana_salt_' + text);
+            const buf = await crypto.subtle.digest('SHA-256', enc);
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
 
         // --- BRAND ICON GENERATOR (NOSSA GRANA) ---
         function initAppBrandIcon() {
@@ -962,7 +933,6 @@
             ctx.stroke();
             ctx.restore();
 
-            // House & tree
             ctx.fillStyle = '#C9664E';
             ctx.beginPath();
             ctx.moveTo(402, 95); ctx.lineTo(426, 74); ctx.lineTo(450, 95);
@@ -971,12 +941,10 @@
             ctx.fillRect(462, 104, 6, 20);
             ctx.beginPath(); ctx.arc(465, 92, 16, 0, Math.PI * 2); ctx.fill();
 
-            // Paper plane
             ctx.fillStyle = '#F3C96B';
             ctx.beginPath();
             ctx.moveTo(302, 26); ctx.lineTo(346, 22); ctx.lineTo(318, 48); ctx.closePath(); ctx.fill();
 
-            // Ayla
             ctx.fillStyle = '#E09E48';
             for (let i = 0; i < 6; i++) {
                 ctx.beginPath();
@@ -999,12 +967,10 @@
             ctx.quadraticCurveTo(215, 425, 132, 375);
             ctx.fill();
 
-            // Cat silhouette
             ctx.fillStyle = '#4B7D67';
             ctx.beginPath(); ctx.ellipse(198, 392, 15, 22, 0.15, 0, Math.PI * 2); ctx.fill();
             ctx.beginPath(); ctx.arc(204, 365, 11, 0, Math.PI * 2); ctx.fill();
 
-            // Guilherme
             ctx.fillStyle = '#E6A382';
             ctx.beginPath(); ctx.arc(294, 164, 40, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#6B3E2E';
@@ -1098,7 +1064,8 @@
                     { id: 'cat7', name: 'Reserva Apartamento', bucket: 'goals' },
                     { id: 'cat8', name: 'Casamento & Projetos', bucket: 'goals' }
                 ],
-                transactions: []
+                transactions: [],
+                updatedAt: 0
             };
         }
 
@@ -1117,67 +1084,210 @@
             return getDefaultState();
         }
 
-        function saveState() {
+        async function saveState() {
+            appState.updatedAt = Date.now();
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            if (sharedDocRef && !isRemoteUpdate) {
-                setDoc(sharedDocRef, appState, { merge: true }).catch(err => console.warn('Erro Firestore:', err));
+
+            if (sharedDocRef && !isRemoteUpdate && cloudReadyForWrites) {
+                updateCloudStatusUI('syncing');
+                try {
+                    await setDoc(sharedDocRef, appState);
+                    updateCloudStatusUI('connected');
+                } catch (err) {
+                    console.error('Erro ao gravar no Firestore:', err);
+                    updateCloudStatusUI('error');
+                    alert('Falha ao sincronizar com a nuvem: ' + err.message);
+                }
             }
             renderAll();
         }
 
-        // --- FIREBASE INIT & SYNC ---
-        function initFirebaseSync() {
-            const rawCfg = localStorage.getItem(FB_CFG_KEY);
-            if (!rawCfg) return;
+        // --- FIREBASE INIT & REAL-TIME SYNC ---
+        function updateCloudStatusUI(status) {
+            const authBadge = document.getElementById('auth-cloud-badge');
+            const syncPill = document.getElementById('sync-status-pill');
+            const syncDot = document.getElementById('sync-status-dot');
+            const syncText = document.getElementById('sync-status-text');
+
+            if (status === 'connected' || status === 'syncing') {
+                if (authBadge) {
+                    authBadge.textContent = 'Firebase Ativo';
+                    authBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50';
+                }
+                if (syncPill && syncDot && syncText) {
+                    syncPill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#10251B] border border-emerald-700/60 text-xs font-semibold text-emerald-300 transition';
+                    syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+                    syncText.textContent = status === 'syncing' ? 'Sincronizando...' : 'Nuvem Ativa';
+                }
+            } else if (status === 'error') {
+                if (syncPill && syncDot && syncText) {
+                    syncPill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-950/70 border border-rose-700/60 text-xs font-semibold text-rose-200 transition';
+                    syncDot.className = 'w-2 h-2 rounded-full bg-rose-400';
+                    syncText.textContent = 'Erro na Nuvem';
+                }
+            } else {
+                if (authBadge) {
+                    authBadge.textContent = 'Modo Local';
+                    authBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-300 border border-amber-700/50';
+                }
+                if (syncPill && syncDot && syncText) {
+                    syncPill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#10251B] hover:bg-[#1A3829] border border-amber-600/50 text-xs font-semibold text-amber-300 transition';
+                    syncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                    syncText.textContent = 'Modo Local (Conectar)';
+                }
+            }
+        }
+
+        function parseFirebaseConfigInput(rawText) {
+            let cleaned = rawText.trim();
+            const braceStart = cleaned.indexOf('{');
+            const braceEnd = cleaned.lastIndexOf('}');
+            if (braceStart !== -1 && braceEnd !== -1 && braceEnd > braceStart) {
+                cleaned = cleaned.slice(braceStart, braceEnd + 1);
+            }
             try {
-                const cfg = JSON.parse(rawCfg);
-                if (!cfg.apiKey || !cfg.projectId) return;
+                return JSON.parse(cleaned);
+            } catch (_) {
+                const jsonified = cleaned
+                    .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+                    .replace(/'/g, '"')
+                    .replace(/,\s*}/g, '}');
+                return JSON.parse(jsonified);
+            }
+        }
+
+        function attachFirestoreListener() {
+            if (!db || !auth || !auth.currentUser) return;
+
+            sharedDocRef = doc(db, 'artifacts', 'nossagrana-app', 'public', 'data', 'nossoplano_shared', 'main');
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+            unsubscribeSnapshot = onSnapshot(sharedDocRef, async (snap) => {
+                if (snap.exists()) {
+                    const remoteData = snap.data();
+                    isRemoteUpdate = true;
+                    appState = { ...getDefaultState(), ...remoteData };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                    cloudReadyForWrites = true;
+                    updateCloudStatusUI('connected');
+                    renderAll();
+                    isRemoteUpdate = false;
+                } else {
+                    // Documento ainda não existe na nuvem: inicializa com o estado atual
+                    cloudReadyForWrites = true;
+                    await saveState();
+                }
+            }, (err) => {
+                console.error('Erro no listener Firestore:', err);
+                updateCloudStatusUI('error');
+            });
+        }
+
+        async function forceManualSync() {
+            if (!hasRealFirebaseAuth) {
+                openModal('modal-firebase-setup');
+                return;
+            }
+            if (!sharedDocRef) return;
+            updateCloudStatusUI('syncing');
+            try {
+                const snap = await getDoc(sharedDocRef);
+                if (snap.exists()) {
+                    isRemoteUpdate = true;
+                    appState = { ...getDefaultState(), ...snap.data() };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                    renderAll();
+                    isRemoteUpdate = false;
+                } else {
+                    await setDoc(sharedDocRef, appState);
+                }
+                updateCloudStatusUI('connected');
+            } catch (e) {
+                updateCloudStatusUI('error');
+                alert('Erro ao sincronizar: ' + e.message);
+            }
+        }
+
+        function initFirebaseSync() {
+            let cfg = EMBEDDED_FIREBASE_CONFIG;
+            if (!cfg) {
+                const rawCfg = localStorage.getItem(FB_CFG_KEY);
+                if (rawCfg) {
+                    try { cfg = JSON.parse(rawCfg); } catch (_) { cfg = null; }
+                }
+            }
+
+            if (!cfg || !cfg.apiKey || !cfg.projectId) {
+                updateCloudStatusUI('local');
+                // Modo local: exige sessão explicitamente validada
+                const savedSession = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+                if (savedSession && savedSession.verifiedLocal) {
+                    loggedUser = savedSession;
+                } else {
+                    loggedUser = null;
+                }
+                updateAuthUI();
+                renderAll();
+                return;
+            }
+
+            try {
                 const app = initializeApp(cfg);
                 auth = getAuth(app);
                 db = getFirestore(app);
                 hasRealFirebaseAuth = true;
+                updateCloudStatusUI('connected');
 
-                const badge = document.getElementById('auth-cloud-badge');
-                if (badge) badge.textContent = 'Firebase Ativo';
-
-                sharedDocRef = doc(db, 'artifacts', 'nossagrana-app', 'public', 'data', 'nossoplano_shared', 'main');
-                if (unsubscribeSnapshot) unsubscribeSnapshot();
-                unsubscribeSnapshot = onSnapshot(sharedDocRef, (snap) => {
-                    if (snap.exists()) {
-                        isRemoteUpdate = true;
-                        appState = { ...getDefaultState(), ...snap.data() };
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                        renderAll();
-                        isRemoteUpdate = false;
+                // Escuta oficial de autenticação do Firebase: nunca libera sem sessão real e e-mail verificado
+                onAuthStateChanged(auth, (user) => {
+                    if (user && user.emailVerified) {
+                        const savedProfile = localStorage.getItem('nossagrana_profile_' + user.uid) || selectedAuthProfile;
+                        loggedUser = {
+                            uid: user.uid,
+                            profile: savedProfile,
+                            name: savedProfile === 'ayla' ? 'Ayla' : 'Guilherme',
+                            email: user.email
+                        };
+                        updateAuthUI();
+                        attachFirestoreListener();
+                    } else {
+                        loggedUser = null;
+                        cloudReadyForWrites = false;
+                        if (unsubscribeSnapshot) unsubscribeSnapshot();
+                        updateAuthUI();
                     }
                 });
             } catch (e) {
                 console.warn('Falha ao iniciar Firebase:', e);
+                updateCloudStatusUI('local');
+                loggedUser = null;
+                updateAuthUI();
             }
         }
 
         function saveFirebaseConfig() {
             const txt = document.getElementById('firebase-config-textarea').value.trim();
             try {
-                const parsed = JSON.parse(txt);
+                const parsed = parseFirebaseConfigInput(txt);
+                if (!parsed.apiKey || !parsed.projectId) {
+                    throw new Error('Campos apiKey ou projectId ausentes.');
+                }
                 localStorage.setItem(FB_CFG_KEY, JSON.stringify(parsed));
-                initFirebaseSync();
                 closeModal('modal-firebase-setup');
-                alert('Configuração Firebase salva e conectada!');
+                location.reload();
             } catch (e) {
-                alert('JSON inválido. Cole apenas o objeto { "apiKey": "...", ... }.');
+                alert('Configuração inválida. Cole o bloco firebaseConfig = { ... } copiado do Console do Firebase.');
             }
         }
 
         function clearFirebaseConfig() {
             localStorage.removeItem(FB_CFG_KEY);
-            hasRealFirebaseAuth = false;
-            sharedDocRef = null;
+            localStorage.removeItem(SESSION_KEY);
             closeModal('modal-firebase-setup');
-            alert('Modo Local ativado.');
+            location.reload();
         }
 
-        // --- AUTH LOGIC ---
+        // --- STRICT AUTH LOGIC ---
         function setAuthMode(mode) {
             authMode = mode;
             ['login', 'register', 'reset'].forEach(m => {
@@ -1197,7 +1307,9 @@
 
             const submitSpan = document.querySelector('#auth-submit-btn span');
             if (submitSpan) {
-                submitSpan.textContent = mode === 'login' ? 'Entrar no Nossa Grana' : (mode === 'register' ? 'Criar Conta & Enviar Confirmação' : 'Enviar Link de Nova Senha');
+                submitSpan.textContent = mode === 'login'
+                    ? 'Entrar no Nossa Grana'
+                    : (mode === 'register' ? 'Criar Conta & Confirmar' : 'Enviar Link de Nova Senha');
             }
         }
 
@@ -1225,64 +1337,105 @@
 
         async function handleAuthSubmit(e) {
             e.preventDefault();
-            const email = document.getElementById('auth-email').value.trim();
+            const email = document.getElementById('auth-email').value.trim().toLowerCase();
             const password = document.getElementById('auth-password').value;
             const confirm = document.getElementById('auth-password-confirm').value;
 
-            if (authMode === 'reset') {
-                if (hasRealFirebaseAuth && auth) {
+            if (!email) {
+                showAuthFeedback('Informe seu e-mail.');
+                return;
+            }
+
+            // --- FIREBASE AUTHENTICATION ---
+            if (hasRealFirebaseAuth && auth) {
+                if (authMode === 'reset') {
                     try {
                         await sendPasswordResetEmail(auth, email);
-                        showAuthFeedback('Link de redefinição enviado para seu e-mail!', false);
+                        showAuthFeedback('Link de redefinição enviado para seu e-mail! Verifique a caixa de entrada e spam.', false);
                     } catch (err) {
                         showAuthFeedback('Erro ao enviar e-mail de recuperação: ' + err.message, true);
                     }
-                } else {
-                    showAuthFeedback('Modo Local: use qualquer senha ou conecte o Firebase para envio real de e-mail.', false);
+                    return;
+                }
+
+                if (!password || password.length < 6) {
+                    showAuthFeedback('A senha deve ter pelo menos 6 caracteres.');
+                    return;
+                }
+
+                if (authMode === 'register') {
+                    if (password !== confirm) {
+                        showAuthFeedback('As senhas não coincidem.');
+                        return;
+                    }
+                    try {
+                        const cred = await createUserWithEmailAndPassword(auth, email, password);
+                        localStorage.setItem('nossagrana_profile_' + cred.user.uid, selectedAuthProfile);
+                        await sendEmailVerification(cred.user);
+                        pendingUnverifiedUser = cred.user;
+                        document.getElementById('auth-verify-box').classList.remove('hidden');
+                        showAuthFeedback('Conta criada! Clique no link enviado para seu e-mail para liberar o acesso.', false);
+                    } catch (err) {
+                        showAuthFeedback('Erro ao criar conta: ' + err.message);
+                    }
+                    return;
+                }
+
+                // Login
+                try {
+                    const cred = await signInWithEmailAndPassword(auth, email, password);
+                    localStorage.setItem('nossagrana_profile_' + cred.user.uid, selectedAuthProfile);
+                    if (!cred.user.emailVerified) {
+                        pendingUnverifiedUser = cred.user;
+                        document.getElementById('auth-verify-box').classList.remove('hidden');
+                        showAuthFeedback('Seu e-mail ainda não foi confirmado. Verifique sua caixa de entrada.');
+                        return;
+                    }
+                    // onAuthStateChanged cuidará da liberação automática
+                } catch (err) {
+                    showAuthFeedback('E-mail ou senha incorretos.');
                 }
                 return;
             }
 
-            if (!password) {
-                showAuthFeedback('Informe sua senha.');
+            // --- LOCAL STRICT HASHED AUTHENTICATION (WHEN FIREBASE NOT CONNECTED YET) ---
+            const localUsers = JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || '{}');
+
+            if (authMode === 'reset') {
+                showAuthFeedback('No Modo Local, conecte o Firebase para recuperação por e-mail ou crie uma nova conta para redefinir neste aparelho.', true);
                 return;
             }
+
+            if (!password || password.length < 6) {
+                showAuthFeedback('A senha deve ter pelo menos 6 caracteres.');
+                return;
+            }
+
+            const pwdHash = await hashPassword(password);
 
             if (authMode === 'register') {
                 if (password !== confirm) {
                     showAuthFeedback('As senhas não coincidem.');
                     return;
                 }
-                if (hasRealFirebaseAuth && auth) {
-                    try {
-                        const cred = await createUserWithEmailAndPassword(auth, email, password);
-                        await sendEmailVerification(cred.user);
-                        pendingUnverifiedUser = cred.user;
-                        document.getElementById('auth-verify-box').classList.remove('hidden');
-                        showAuthFeedback('Conta criada! Verifique seu e-mail para liberar o acesso.', false);
-                    } catch (err) {
-                        showAuthFeedback('Erro ao criar conta: ' + err.message);
-                    }
-                    return;
-                }
+                localUsers[selectedAuthProfile] = { email, pwdHash };
+                localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(localUsers));
+                completeLocalLogin(selectedAuthProfile, email);
+                return;
             }
 
-            if (hasRealFirebaseAuth && auth && authMode === 'login') {
-                try {
-                    const cred = await signInWithEmailAndPassword(auth, email, password);
-                    if (!cred.user.emailVerified) {
-                        pendingUnverifiedUser = cred.user;
-                        document.getElementById('auth-verify-box').classList.remove('hidden');
-                        showAuthFeedback('Confirme seu e-mail antes de entrar.');
-                        return;
-                    }
-                } catch (err) {
-                    showAuthFeedback('Falha no login: ' + err.message);
-                    return;
-                }
+            // Modo Local - Login
+            const record = localUsers[selectedAuthProfile];
+            if (!record) {
+                showAuthFeedback(`Nenhuma senha cadastrada ainda para ${selectedAuthProfile === 'ayla' ? 'Ayla' : 'Guilherme'}. Clique na aba "Criar Conta" acima para definir sua senha.`);
+                return;
+            }
+            if (record.email !== email || record.pwdHash !== pwdHash) {
+                showAuthFeedback('E-mail ou senha incorretos. Acesso bloqueado.');
+                return;
             }
 
-            completeLogin(selectedAuthProfile, email);
+            completeLocalLogin(selectedAuthProfile, email);
         }
 
         async function resendVerificationEmail() {
@@ -1296,33 +1449,39 @@
             if (pendingUnverifiedUser) {
                 await pendingUnverifiedUser.reload();
                 if (pendingUnverifiedUser.emailVerified) {
-                    completeLogin(selectedAuthProfile, pendingUnverifiedUser.email);
+                    localStorage.setItem('nossagrana_profile_' + pendingUnverifiedUser.uid, selectedAuthProfile);
+                    loggedUser = {
+                        uid: pendingUnverifiedUser.uid,
+                        profile: selectedAuthProfile,
+                        name: selectedAuthProfile === 'ayla' ? 'Ayla' : 'Guilherme',
+                        email: pendingUnverifiedUser.email
+                    };
+                    updateAuthUI();
+                    attachFirestoreListener();
                 } else {
-                    showAuthFeedback('Ainda não consta como verificado. Clique no link enviado ao e-mail.');
+                    showAuthFeedback('Ainda não consta como verificado. Clique no link enviado ao seu e-mail.');
                 }
             }
         }
 
-        function quickDemoLogin() {
-            completeLogin(selectedAuthProfile, `${selectedAuthProfile}@nossagrana.app`);
-        }
-
-        function completeLogin(profile, email) {
+        function completeLocalLogin(profile, email) {
             loggedUser = {
                 profile,
                 name: profile === 'ayla' ? 'Ayla' : 'Guilherme',
-                email
+                email,
+                verifiedLocal: true
             };
             localStorage.setItem(SESSION_KEY, JSON.stringify(loggedUser));
             updateAuthUI();
             renderAll();
         }
 
-        function logoutUser() {
+        async function logoutUser() {
             if (hasRealFirebaseAuth && auth) {
-                signOut(auth).catch(() => {});
+                await signOut(auth).catch(() => {});
             }
             loggedUser = null;
+            cloudReadyForWrites = false;
             localStorage.removeItem(SESSION_KEY);
             updateAuthUI();
         }
@@ -1330,14 +1489,14 @@
         function updateAuthUI() {
             const authScreen = document.getElementById('auth-screen');
             const appShell = document.getElementById('app-shell');
+            const headerName = document.getElementById('header-logged-name');
             if (!loggedUser) {
                 authScreen.classList.remove('hidden');
                 appShell.classList.add('hidden');
             } else {
                 authScreen.classList.add('hidden');
                 appShell.classList.remove('hidden');
-                const mName = document.getElementById('mobile-logged-name');
-                if (mName) mName.textContent = loggedUser.name;
+                if (headerName) headerName.textContent = loggedUser.name;
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
@@ -1364,20 +1523,6 @@
                 }
             });
 
-            if (mobilePocketMode) {
-                mobilePocketMode = false;
-                document.getElementById('mobile-pocket-view').classList.add('hidden');
-                document.getElementById('web-main-view').classList.remove('hidden');
-            }
-            renderAll();
-        }
-
-        function toggleAppViewMode() {
-            mobilePocketMode = !mobilePocketMode;
-            document.getElementById('mobile-pocket-view').classList.toggle('hidden', !mobilePocketMode);
-            document.getElementById('web-main-view').classList.toggle('hidden', mobilePocketMode);
-            const label = document.querySelector('#btn-toggle-mobile-mode span');
-            if (label) label.textContent = mobilePocketMode ? 'Painel Web' : 'Abrir App Celular';
             renderAll();
         }
 
@@ -1502,7 +1647,6 @@
                         fullText += ' ' + content.items.map(i => i.str).join(' ');
                     }
 
-                    // Extract currency numbers (e.g., 4.520,35)
                     const matches = [...fullText.matchAll(/(\d{1,3}(?:\.\d{3})*,\d{2})/g)].map(m =>
                         parseFloat(m[1].replace(/\./g, '').replace(',', '.'))
                     ).filter(n => n > 500 && n < 100000);
@@ -1518,7 +1662,7 @@
                             appState.incomes[targetMonth] = { guilherme: 4500, ayla: 4000 };
                         }
                         appState.incomes[targetMonth][owner] = detected;
-                        saveState();
+                        await saveState();
                         const resBox = document.getElementById('payslip-result-box');
                         if (resBox) {
                             resBox.classList.remove('hidden');
@@ -1570,6 +1714,7 @@
 
         // --- 6-STEP EXPENSE WIZARD ---
         function openExpenseWizard() {
+            if (!loggedUser) return;
             wizardStep = 1;
             wizardData = {
                 amount: 0,
@@ -1585,9 +1730,8 @@
             document.getElementById('wiz-date').value = wizardData.date;
             document.getElementById('wiz-desc').value = '';
             document.getElementById('wiz-tag').value = '';
-            document.getElementById('wizard-user-badge').textContent = loggedUser?.name || 'Guilherme';
+            document.getElementById('wizard-user-badge').textContent = loggedUser.name;
 
-            // Populate categories grid
             const catGrid = document.getElementById('wiz-category-grid');
             catGrid.innerHTML = appState.categories.map(c => `
                 <button type="button" onclick="selectWizardCategory('${c.name.replace(/'/g, "\\'")}', this)" class="wiz-cat-btn p-3 rounded-xl border text-left text-xs font-bold transition ${c.name === wizardData.category ? 'border-[#173326] bg-emerald-50 text-emerald-950' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}">
@@ -1595,11 +1739,9 @@
                 </button>
             `).join('');
 
-            // Populate credit cards
             const cardSel = document.getElementById('wiz-card-select');
             cardSel.innerHTML = appState.cards.map(c => `<option value="${c.id}">${c.name} (Fecha dia ${c.closingDay})</option>`).join('');
 
-            // Populate installments 2..24
             const instSel = document.getElementById('wiz-installments-count');
             instSel.innerHTML = Array.from({ length: 23 }, (_, i) => i + 2).map(n => `<option value="${n}">${n}x</option>`).join('');
 
@@ -1723,7 +1865,7 @@
             renderWizardStep();
         }
 
-        function commitWizardTransaction() {
+        async function commitWizardTransaction() {
             const owner = loggedUser?.profile || 'guilherme';
             const groupId = 'grp_' + Date.now();
 
@@ -1771,7 +1913,7 @@
             }
 
             closeModal('modal-expense-wizard');
-            saveState();
+            await saveState();
         }
 
         function deleteTransaction(id) {
@@ -1806,9 +1948,7 @@
         function renderAll() {
             const monthLabel = formatMonthLabel(currentMonth);
             const curDisplay = document.getElementById('current-month-display');
-            const mobDisplay = document.getElementById('mobile-month-label');
             if (curDisplay) curDisplay.textContent = monthLabel;
-            if (mobDisplay) mobDisplay.textContent = monthLabel;
 
             const heroCards = document.getElementById('hero-cards-count');
             if (heroCards) heroCards.textContent = appState.cards.length;
@@ -1869,16 +2009,7 @@
                 balEl.className = `text-2xl sm:text-3xl font-extrabold mt-2 sensitive-val ${balance >= 0 ? 'text-[#173326]' : 'text-rose-600'}`;
             }
 
-            // Mobile Pocket KPIs
-            if (loggedUser) {
-                const mySpent = loggedUser.profile === 'ayla' ? spentA : spentG;
-                const mUserSpent = document.getElementById('mobile-user-spent');
-                const mCoupleBal = document.getElementById('mobile-couple-balance');
-                if (mUserSpent) mUserSpent.textContent = formatBRL(mySpent);
-                if (mCoupleBal) mCoupleBal.textContent = formatBRL(inc.total - (spentG + spentA));
-            }
-
-            renderRecentLists(filteredTx, allMonthTx);
+            renderRecentLists(filteredTx);
             renderTransactionsTab();
             renderFutureTab();
             renderIncomeTab();
@@ -1921,21 +2052,13 @@
             `;
         }
 
-        function renderRecentLists(filteredTx, allMonthTx) {
+        function renderRecentLists(filteredTx) {
             const dashList = document.getElementById('dashboard-recent-transactions');
             if (dashList) {
                 const items = [...filteredTx].reverse().slice(0, 6);
                 dashList.innerHTML = items.length
                     ? items.map(renderTransactionRowHTML).join('')
                     : '<div class="py-8 text-center text-xs text-slate-400">Nenhum lançamento registrado neste mês ainda. Clique em <strong>Novo Lançamento</strong> para começar.</div>';
-            }
-
-            const mobList = document.getElementById('mobile-recent-list');
-            if (mobList && loggedUser) {
-                const mine = allMonthTx.filter(t => t.owner === loggedUser.profile).reverse();
-                mobList.innerHTML = mine.length
-                    ? mine.map(renderTransactionRowHTML).join('')
-                    : '<div class="py-6 text-center text-xs text-slate-400">Nenhum gasto lançado por você neste mês.</div>';
             }
         }
 
@@ -2097,7 +2220,6 @@
         function renderCharts(filteredTx, allMonthTx, inc) {
             if (typeof Chart === 'undefined') return;
 
-            // 1. Category Donut
             const catMap = {};
             filteredTx.forEach(t => {
                 catMap[t.category] = (catMap[t.category] || 0) + Number(t.amount);
@@ -2131,15 +2253,13 @@
                 });
             }
 
-            // 2. 50-30-20 Rule Chart
             const catBucketMap = {};
             appState.categories.forEach(c => { catBucketMap[c.name] = c.bucket; });
-            let ess = 0, life = 0, goals = 0;
+            let ess = 0, life = 0;
             filteredTx.forEach(t => {
                 const b = catBucketMap[t.category] || 'essential';
                 if (b === 'essential') ess += Number(t.amount);
                 else if (b === 'lifestyle') life += Number(t.amount);
-                else goals += Number(t.amount);
             });
             const baseInc = inc.total || 1;
             const realEss = Number(((ess / baseInc) * 100).toFixed(1));
@@ -2166,7 +2286,6 @@
                 });
             }
 
-            // 3. Users & Payment Method Stacked Bar
             const sumBy = (owner, method) => allMonthTx
                 .filter(t => t.owner === owner && t.method === method)
                 .reduce((s, t) => s + Number(t.amount), 0);
@@ -2192,7 +2311,6 @@
                 });
             }
 
-            // 4. Monthly Evolution (-2 to +3 months)
             const trendMonths = [-2, -1, 0, 1, 2, 3].map(d => addMonthsToYM(currentMonth, d));
             const ctxTrend = document.getElementById('chart-monthly-trend');
             if (ctxTrend) {
@@ -2234,10 +2352,9 @@
             handleAuthSubmit,
             resendVerificationEmail,
             reloadVerificationStatus,
-            quickDemoLogin,
             logoutUser,
+            forceManualSync,
             switchTab,
-            toggleAppViewMode,
             togglePrivacyMode,
             setDashboardUserFilter,
             changeMonth,
@@ -2268,8 +2385,6 @@
         // --- INITIALIZATION ---
         window.addEventListener('DOMContentLoaded', () => {
             initAppBrandIcon();
-            updateAuthUI();
-            renderAll();
             initFirebaseSync();
         });
     </script>
