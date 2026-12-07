@@ -359,13 +359,13 @@
                     <div class="bg-white rounded-2xl border border-slate-200/80 p-5 stat-card">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Comprometimento da Renda</span>
-                            <span id="kpi-commitment-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Saudável</span>
+                            <span id="kpi-health-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Saudável</span>
                         </div>
                         <div class="flex items-baseline gap-2 mt-2">
                             <span id="kpi-commitment-pct" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0,0%</span>
-                            <span class="text-xs text-slate-500">da renda comprometida</span>
+                            <span class="text-xs text-slate-400">da renda comprometida</span>
                         </div>
-                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-3">
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
                             <div id="kpi-commitment-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
                         </div>
                     </div>
@@ -378,66 +378,63 @@
                                 <i data-lucide="piggy-bank" class="w-4 h-4"></i>
                             </span>
                         </div>
-                        <div id="kpi-balance" class="text-2xl sm:text-3xl font-extrabold text-[#173326] mt-2 sensitive-val">R$ 0,00</div>
-                        <div id="kpi-balance-sub" class="text-xs text-slate-500 mt-2">Saldo positivo disponível no fechamento do mês</div>
+                        <div id="kpi-remaining-balance" class="text-2xl sm:text-3xl font-extrabold text-[#173326] mt-2 sensitive-val">R$ 0,00</div>
+                        <div id="kpi-remaining-sub" class="text-xs text-slate-500 mt-2">Saldo positivo disponível no fechamento do mês</div>
                     </div>
                 </div>
 
-                <!-- Row 3: Charts Grid -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <!-- Category Donut Chart -->
-                    <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
-                        <div class="flex items-center justify-between mb-4">
+                <!-- Row 3: Selected Interactive Pie Charts Grid (Collapsible) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-start">
+                    <!-- 1. Category Interactive Pie Chart -->
+                    <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
+                        <div class="flex items-center justify-between gap-2">
                             <div>
-                                <h3 class="font-display font-bold text-base text-slate-900">Distribuição por Categoria</h3>
-                                <p class="text-xs text-slate-500">Participação de cada categoria no mês</p>
+                                <h3 class="font-display font-bold text-base text-slate-900">Gastos por Categoria</h3>
+                                <p class="text-xs text-slate-500">Clique em uma fatia para filtrar</p>
                             </div>
+                            <button type="button" onclick="toggleChartCard('chart-wrap-categories', 'chart-chevron-categories')" title="Minimizar ou expandir gráfico" class="p-2 rounded-xl bg-[#F9F7F1] hover:bg-slate-200/70 text-slate-700 transition shrink-0">
+                                <i data-lucide="chevron-up" id="chart-chevron-categories" class="w-4 h-4 transition-transform duration-200"></i>
+                            </button>
                         </div>
-                        <div class="h-64 relative">
+                        <div id="chart-wrap-categories" class="h-64 relative mt-4">
                             <canvas id="chart-categories"></canvas>
                         </div>
                     </div>
 
-                    <!-- 50-30-20 Budget Rule Chart -->
-                    <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
-                        <div class="flex items-center justify-between mb-4">
+                    <!-- 2. Payment Method Interactive Pie Chart -->
+                    <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
+                        <div class="flex items-center justify-between gap-2">
                             <div>
-                                <h3 class="font-display font-bold text-base text-slate-900">Diagnóstico Orçamentário (Regra 50-30-20)</h3>
-                                <p class="text-xs text-slate-500">Realizado do casal vs. meta ideal recomendada</p>
+                                <h3 class="font-display font-bold text-base text-slate-900">Por Forma de Pagamento</h3>
+                                <p class="text-xs text-slate-500">Crédito, Pix/Débito e Dinheiro</p>
                             </div>
+                            <button type="button" onclick="toggleChartCard('chart-wrap-methods', 'chart-chevron-methods')" title="Minimizar ou expandir gráfico" class="p-2 rounded-xl bg-[#F9F7F1] hover:bg-slate-200/70 text-slate-700 transition shrink-0">
+                                <i data-lucide="chevron-up" id="chart-chevron-methods" class="w-4 h-4 transition-transform duration-200"></i>
+                            </button>
                         </div>
-                        <div class="h-64 relative">
-                            <canvas id="chart-budget-rule"></canvas>
+                        <div id="chart-wrap-methods" class="h-64 relative mt-4">
+                            <canvas id="chart-payment-methods"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 3. Couple Share Interactive Pie Chart -->
+                    <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-display font-bold text-base text-slate-900">Divisão Guilherme vs. Ayla</h3>
+                                <p class="text-xs text-slate-500">Clique na fatia para filtrar perfil</p>
+                            </div>
+                            <button type="button" onclick="toggleChartCard('chart-wrap-couple', 'chart-chevron-couple')" title="Minimizar ou expandir gráfico" class="p-2 rounded-xl bg-[#F9F7F1] hover:bg-slate-200/70 text-slate-700 transition shrink-0">
+                                <i data-lucide="chevron-up" id="chart-chevron-couple" class="w-4 h-4 transition-transform duration-200"></i>
+                            </button>
+                        </div>
+                        <div id="chart-wrap-couple" class="h-64 relative mt-4">
+                            <canvas id="chart-couple-pie"></canvas>
                         </div>
                     </div>
                 </div>
 
-                <!-- Row 4: User Comparison + Monthly Evolution -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <!-- User & Payment Method Comparison -->
-                    <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
-                        <div class="mb-4">
-                            <h3 class="font-display font-bold text-base text-slate-900">Gastos por Usuário & Meio</h3>
-                            <p class="text-xs text-slate-500">Guilherme vs. Ayla por forma de pagamento</p>
-                        </div>
-                        <div class="h-64 relative">
-                            <canvas id="chart-users"></canvas>
-                        </div>
-                    </div>
-
-                    <!-- Monthly Evolution -->
-                    <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
-                        <div class="mb-4">
-                            <h3 class="font-display font-bold text-base text-slate-900">Evolução Mensal (Renda vs. Gastos)</h3>
-                            <p class="text-xs text-slate-500">Histórico e projeção dos últimos e próximos meses</p>
-                        </div>
-                        <div class="h-64 relative">
-                            <canvas id="chart-monthly-trend"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Row 5: Recent Transactions Preview -->
+                <!-- Row 4: Recent Transactions Preview -->
                 <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
                     <div class="flex items-center justify-between mb-4">
                         <div>
@@ -508,13 +505,18 @@
 
             <!-- ==================== TAB: FUTURE BILLS & COMMITMENT ==================== -->
             <section id="tab-future" class="hidden space-y-5">
-                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
-                    <div class="mb-4">
-                        <h2 class="font-editorial font-extrabold text-xl text-slate-900">Faturas Futuras & Comprometimento (12 Meses)</h2>
-                        <p class="text-xs text-slate-500">Parcelamentos ativos e percentual da renda mensal já comprometida nos próximos meses</p>
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs max-w-2xl">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="font-editorial font-extrabold text-xl text-slate-900">Parcelas Futuras por Cartão</h2>
+                            <p class="text-xs text-slate-500">Peso de cada cartão nos próximos 12 meses</p>
+                        </div>
+                        <button type="button" onclick="toggleChartCard('chart-wrap-future-cards', 'chart-chevron-future-cards')" title="Minimizar ou expandir gráfico" class="p-2 rounded-xl bg-[#F9F7F1] hover:bg-slate-200/70 text-slate-700 transition shrink-0">
+                            <i data-lucide="chevron-up" id="chart-chevron-future-cards" class="w-4 h-4 transition-transform duration-200"></i>
+                        </button>
                     </div>
-                    <div class="h-72 relative">
-                        <canvas id="chart-future-commitment"></canvas>
+                    <div id="chart-wrap-future-cards" class="h-72 relative mt-4">
+                        <canvas id="chart-future-cards-pie"></canvas>
                     </div>
                 </div>
 
@@ -657,9 +659,9 @@
                         <form onsubmit="addCategory(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-[#F9F7F1] p-3.5 rounded-2xl border border-slate-200">
                             <input type="text" id="cat-name-input" required placeholder="Nova categoria..." class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold">
                             <select id="cat-bucket-input" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold">
-                                <option value="essential">Essencial (50%)</option>
-                                <option value="lifestyle">Estilo de Vida (30%)</option>
-                                <option value="goals">Reserva / Metas (20%)</option>
+                                <option value="essential">Essencial</option>
+                                <option value="lifestyle">Estilo de Vida</option>
+                                <option value="goals">Reserva / Metas</option>
                             </select>
                             <button type="submit" class="px-3 py-2 rounded-xl bg-[#173326] text-white text-xs font-bold hover:bg-[#234B39]">+ Criar Categoria</button>
                         </form>
@@ -958,175 +960,107 @@
 
         let charts = {
             categories: null,
-            budgetRule: null,
-            users: null,
-            monthlyTrend: null,
-            futureCommitment: null
+            paymentMethods: null,
+            couplePie: null,
+            futureCardsPie: null
         };
 
-        async function hashPassword(text) {
-            const enc = new TextEncoder().encode('nossagrana_salt_' + text);
-            const buf = await crypto.subtle.digest('SHA-256', enc);
-            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        function toggleChartCard(bodyId, chevronId) {
+            const body = document.getElementById(bodyId);
+            const icon = document.getElementById(chevronId);
+            if (!body) return;
+            const isHidden = body.classList.toggle('hidden');
+            if (icon) {
+                icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
         }
 
-        // --- BRAND ICON GENERATOR (NOSSA GRANA) ---
-        function initAppBrandIcon() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 512;
-            canvas.height = 512;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-
-            const r = 104;
-            ctx.beginPath();
-            ctx.moveTo(r, 0);
-            ctx.lineTo(512 - r, 0);
-            ctx.quadraticCurveTo(512, 0, 512, r);
-            ctx.lineTo(512, 512 - r);
-            ctx.quadraticCurveTo(512, 512, 512 - r, 512);
-            ctx.lineTo(r, 512);
-            ctx.quadraticCurveTo(0, 512, 0, 512 - r);
-            ctx.lineTo(0, r);
-            ctx.quadraticCurveTo(0, 0, r, 0);
-            ctx.closePath();
-            ctx.clip();
-
-            const bgGrad = ctx.createLinearGradient(0, 512, 512, 0);
-            bgGrad.addColorStop(0, '#0F362B');
-            bgGrad.addColorStop(0.52, '#286450');
-            bgGrad.addColorStop(0.82, '#7E8E76');
-            bgGrad.addColorStop(1, '#F1A985');
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, 512, 512);
-
-            const drawHeart = (cx, cy, size, fill, stroke, lineW) => {
-                ctx.save();
-                ctx.beginPath();
-                ctx.moveTo(cx, cy + size * 0.35);
-                ctx.bezierCurveTo(cx - size * 0.95, cy - size * 0.25, cx - size * 0.55, cy - size * 0.95, cx, cy - size * 0.45);
-                ctx.bezierCurveTo(cx + size * 0.55, cy - size * 0.95, cx + size * 0.95, cy - size * 0.25, cx, cy + size * 0.35);
-                ctx.closePath();
-                if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineW || 3; ctx.stroke(); }
-                ctx.restore();
+        function getDefaultState() {
+            return {
+                updatedAt: 0,
+                monthlyIncomes: {
+                    [currentMonth]: { guilherme: 4500, ayla: 4000 }
+                },
+                extraIncomes: [],
+                cards: [
+                    { id: 'card-1', name: 'Nubank Guilherme', closingDay: 10 },
+                    { id: 'card-2', name: 'Inter Ayla', closingDay: 15 }
+                ],
+                categories: [
+                    { id: 'cat-1', name: 'Moradia & Contas', bucket: 'essential' },
+                    { id: 'cat-2', name: 'Supermercado', bucket: 'essential' },
+                    { id: 'cat-3', name: 'Transporte & Combustível', bucket: 'essential' },
+                    { id: 'cat-4', name: 'Saúde & Farmácia', bucket: 'essential' },
+                    { id: 'cat-5', name: 'Restaurantes & Lazer', bucket: 'lifestyle' },
+                    { id: 'cat-6', name: 'Compras & Pessoal', bucket: 'lifestyle' },
+                    { id: 'cat-7', name: 'Casamento & Projetos', bucket: 'goals' },
+                    { id: 'cat-8', name: 'Outros', bucket: 'lifestyle' }
+                ],
+                transactions: []
             };
+        }
 
-            const heartGrad = ctx.createRadialGradient(256, 225, 20, 256, 225, 205);
-            heartGrad.addColorStop(0, '#FFF6D1');
-            heartGrad.addColorStop(0.72, '#F7D78B');
-            heartGrad.addColorStop(1, '#DDA857');
-            drawHeart(256, 285, 235, heartGrad, '#E5B45B', 6);
-
-            ctx.save();
-            ctx.setLineDash([4, 9]);
-            ctx.strokeStyle = 'rgba(253, 230, 168, 0.75)';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.arc(256, 235, 215, Math.PI * 1.05, Math.PI * 1.95);
-            ctx.stroke();
-            ctx.restore();
-
-            ctx.fillStyle = '#C9664E';
-            ctx.beginPath();
-            ctx.moveTo(402, 95); ctx.lineTo(426, 74); ctx.lineTo(450, 95);
-            ctx.lineTo(450, 124); ctx.lineTo(402, 124); ctx.closePath(); ctx.fill();
-            ctx.fillStyle = '#1E5B45';
-            ctx.fillRect(462, 104, 6, 20);
-            ctx.beginPath(); ctx.arc(465, 92, 16, 0, Math.PI * 2); ctx.fill();
-
-            ctx.fillStyle = '#F3C96B';
-            ctx.beginPath();
-            ctx.moveTo(302, 26); ctx.lineTo(346, 22); ctx.lineTo(318, 48); ctx.closePath(); ctx.fill();
-
-            ctx.fillStyle = '#E09E48';
-            for (let i = 0; i < 6; i++) {
-                ctx.beginPath();
-                ctx.arc(154 + (i % 2) * 8, 170 + i * 24, 24, 0, Math.PI * 2);
-                ctx.fill();
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return getDefaultState();
+                const parsed = JSON.parse(raw);
+                return { ...getDefaultState(), ...parsed };
+            } catch {
+                return getDefaultState();
             }
-            ctx.fillStyle = '#FAD0B8';
-            ctx.beginPath(); ctx.arc(194, 178, 38, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#F29D8B';
-            ctx.beginPath(); ctx.arc(204, 186, 10, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#F3C363';
-            ctx.beginPath();
-            ctx.arc(182, 160, 40, Math.PI * 0.78, Math.PI * 1.95);
-            ctx.fill();
-            ctx.fillStyle = '#24352F';
-            ctx.beginPath();
-            ctx.moveTo(132, 375);
-            ctx.quadraticCurveTo(145, 255, 210, 268);
-            ctx.lineTo(278, 365);
-            ctx.quadraticCurveTo(215, 425, 132, 375);
-            ctx.fill();
+        }
 
-            ctx.fillStyle = '#4B7D67';
-            ctx.beginPath(); ctx.ellipse(198, 392, 15, 22, 0.15, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(204, 365, 11, 0, Math.PI * 2); ctx.fill();
+        let appState = loadState();
 
-            ctx.fillStyle = '#E6A382';
-            ctx.beginPath(); ctx.arc(294, 164, 40, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#6B3E2E';
-            ctx.beginPath(); ctx.arc(306, 152, 38, Math.PI * 1.1, Math.PI * 2.15); ctx.fill();
-            ctx.fillStyle = '#6B8B78';
-            ctx.beginPath();
-            ctx.ellipse(292, 104, 72, 22, -0.1, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#183329';
-            ctx.beginPath();
-            ctx.moveTo(222, 136);
-            ctx.quadraticCurveTo(278, 128, 352, 110);
-            ctx.lineTo(354, 124);
-            ctx.quadraticCurveTo(280, 146, 224, 148);
-            ctx.closePath();
-            ctx.fill();
-            ctx.strokeStyle = '#F4D078';
-            ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.moveTo(246, 132); ctx.lineTo(348, 114); ctx.stroke();
+        async function saveState() {
+            appState.updatedAt = Date.now();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            if (sharedDocRef && !isRemoteUpdate && cloudReadyForWrites && auth?.currentUser) {
+                try {
+                    await setDoc(sharedDocRef, appState, { merge: true });
+                    updateSyncStatusUI('synced');
+                } catch (err) {
+                    console.warn('Erro ao salvar na nuvem:', err);
+                    updateSyncStatusUI('error');
+                }
+            }
+        }
 
-            ctx.fillStyle = '#254739';
-            ctx.beginPath();
-            ctx.moveTo(232, 375);
-            ctx.quadraticCurveTo(255, 210, 358, 184);
-            ctx.quadraticCurveTo(436, 220, 412, 355);
-            ctx.quadraticCurveTo(335, 422, 232, 375);
-            ctx.fill();
-            ctx.strokeStyle = '#C94A3E';
-            ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.moveTo(304, 212); ctx.lineTo(290, 345); ctx.stroke();
-            ctx.fillStyle = '#F4D078';
-            [248, 286, 322].forEach(by => {
-                ctx.beginPath(); ctx.arc(300, by, 5.5, 0, Math.PI * 2); ctx.fill();
-            });
-            ctx.fillRect(318, 244, 34, 6);
-            ctx.beginPath(); ctx.arc(335, 247, 7, 0, Math.PI * 2); ctx.fill();
-
-            ctx.fillStyle = '#F6C3A6';
-            ctx.beginPath(); ctx.ellipse(234, 218, 18, 24, -0.35, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.ellipse(374, 358, 22, 14, -0.45, 0, Math.PI * 2); ctx.fill();
-
-            ctx.strokeStyle = '#E8B858';
-            ctx.lineWidth = 10;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.beginPath();
-            ctx.moveTo(358, 412);
-            ctx.lineTo(398, 372);
-            ctx.lineTo(418, 384);
-            ctx.lineTo(462, 338);
-            ctx.stroke();
-            ctx.fillStyle = '#F4D078';
-            ctx.beginPath();
-            ctx.moveTo(474, 326); ctx.lineTo(444, 332); ctx.lineTo(466, 354); ctx.closePath(); ctx.fill();
-
-            ctx.fillStyle = '#F4D078';
-            ctx.font = '800 58px "Plus Jakarta Sans", Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'alphabetic';
-            ctx.fillText('Nossa Grana', 256, 476);
-
-            const dataUrl = canvas.toDataURL('image/png');
+        // --- BRAND ICON SVG GENERATOR ---
+        function initAppBrandIcon() {
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+                <defs>
+                    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1E4D3B"/>
+                        <stop offset="55%" stop-color="#143327"/>
+                        <stop offset="100%" stop-color="#3E6E58"/>
+                    </linearGradient>
+                    <radialGradient id="heartGlow" cx="50%" cy="45%" r="50%">
+                        <stop offset="0%" stop-color="#FFF5C0"/>
+                        <stop offset="75%" stop-color="#F1D07A"/>
+                        <stop offset="100%" stop-color="#D7A74F"/>
+                    </radialGradient>
+                </defs>
+                <rect width="240" height="240" rx="48" fill="url(#bgGrad)"/>
+                <path d="M120 182 C62 146 36 112 36 78 C36 53 56 36 80 36 C97 36 112 45 120 58 C128 45 143 36 160 36 C184 36 204 53 204 78 C204 112 178 146 120 182 Z" fill="url(#heartGlow)" opacity="0.95"/>
+                <!-- Couple Stylized Silhouette -->
+                <circle cx="94" cy="96" r="22" fill="#E8B960"/>
+                <circle cx="96" cy="98" r="16" fill="#F9C9B6"/>
+                <path d="M74 162 C74 134 86 122 104 122 C118 122 126 132 128 162 Z" fill="#1B322B"/>
+                <circle cx="142" cy="84" r="18" fill="#F3B89E"/>
+                <path d="M121 68 L166 64 L160 76 L122 76 Z" fill="#234738"/>
+                <path d="M118 65 Q143 52 168 64 L162 70 L122 70 Z" fill="#5D8470"/>
+                <path d="M116 162 C118 124 132 108 152 108 C170 108 178 124 176 162 Z" fill="#274B3C"/>
+                <path d="M138 124 L152 124" stroke="#E5C267" stroke-width="3" stroke-linecap="round"/>
+                <!-- Rising Arrow -->
+                <path d="M168 184 L182 170 L190 176 L208 156" fill="none" stroke="#F4D078" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <polygon points="212,152 201,154 209,163" fill="#F4D078"/>
+                <!-- App Name -->
+                <text x="120" y="218" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="29" fill="#F4D078" letter-spacing="-0.5">Nossa Grana</text>
+            </svg>`;
+            const dataUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
             document.querySelectorAll('img[data-app-logo]').forEach(img => {
                 img.src = dataUrl;
             });
@@ -1136,260 +1070,201 @@
             if (apple) apple.href = dataUrl;
         }
 
-        // --- DEFAULT DATA ---
-        function getDefaultState() {
-            return {
-                incomes: {
-                    [currentMonth]: { guilherme: 4500, ayla: 4000 }
-                },
-                extraIncomes: [],
-                cards: [
-                    { id: 'c1', name: 'Nubank Guilherme', closingDay: 10 },
-                    { id: 'c2', name: 'Inter Ayla', closingDay: 15 },
-                    { id: 'c3', name: 'Itaú Casal', closingDay: 5 }
-                ],
-                categories: [
-                    { id: 'cat1', name: 'Moradia & Contas', bucket: 'essential' },
-                    { id: 'cat2', name: 'Mercado & Padaria', bucket: 'essential' },
-                    { id: 'cat3', name: 'Transporte & Combustível', bucket: 'essential' },
-                    { id: 'cat4', name: 'Saúde & Farmácia', bucket: 'essential' },
-                    { id: 'cat5', name: 'Lazer & Restaurantes', bucket: 'lifestyle' },
-                    { id: 'cat6', name: 'Compras & Pessoal', bucket: 'lifestyle' },
-                    { id: 'cat7', name: 'Reserva Apartamento', bucket: 'goals' },
-                    { id: 'cat8', name: 'Casamento & Projetos', bucket: 'goals' }
-                ],
-                transactions: [],
-                updatedAt: 0
-            };
-        }
-
-        let appState = loadState();
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    return { ...getDefaultState(), ...parsed };
-                }
-            } catch (e) {
-                console.warn('Erro ao ler estado local:', e);
-            }
-            return getDefaultState();
-        }
-
-        async function saveState() {
-            appState.updatedAt = Date.now();
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-
-            if (sharedDocRef && !isRemoteUpdate && cloudReadyForWrites) {
-                updateCloudStatusUI('syncing');
-                try {
-                    await setDoc(sharedDocRef, appState);
-                    updateCloudStatusUI('connected');
-                } catch (err) {
-                    console.error('Erro ao gravar no Firestore:', err);
-                    updateCloudStatusUI('error');
-                    alert('Falha ao sincronizar com a nuvem: ' + err.message);
-                }
-            }
-            renderAll();
+        // --- CRYPTO HASH FOR LOCAL SECURITY ---
+        async function sha256(text) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
         // --- FIREBASE INIT & REAL-TIME SYNC ---
-        function updateCloudStatusUI(status) {
+        function getActiveFirebaseConfig() {
+            try {
+                const saved = localStorage.getItem(FB_CFG_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.apiKey && parsed.apiKey.includes('UMd175')) {
+                        localStorage.removeItem(FB_CFG_KEY);
+                        return EMBEDDED_FIREBASE_CONFIG;
+                    }
+                    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+                }
+            } catch {
+                localStorage.removeItem(FB_CFG_KEY);
+            }
+            return EMBEDDED_FIREBASE_CONFIG;
+        }
+
+        function updateSyncStatusUI(status) {
+            const dot = document.getElementById('sync-status-dot');
+            const txt = document.getElementById('sync-status-text');
             const authBadge = document.getElementById('auth-cloud-badge');
-            const syncPill = document.getElementById('sync-status-pill');
-            const syncDot = document.getElementById('sync-status-dot');
-            const syncText = document.getElementById('sync-status-text');
+            if (!dot || !txt) return;
 
-            if (status === 'connected' || status === 'syncing') {
-                if (authBadge) {
-                    authBadge.textContent = 'Firebase Ativo';
-                    authBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50';
-                }
-                if (syncPill && syncDot && syncText) {
-                    syncPill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#10251B] border border-emerald-700/60 text-xs font-semibold text-emerald-300 transition';
-                    syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-                    syncText.textContent = status === 'syncing' ? 'Sincronizando...' : 'Nuvem Ativa';
-                }
+            if (status === 'synced') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                txt.textContent = 'Nuvem Ativa';
+                if (authBadge) authBadge.textContent = 'Firebase Ativo';
+            } else if (status === 'syncing') {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+                txt.textContent = 'Sincronizando...';
             } else if (status === 'error') {
-                if (syncPill && syncDot && syncText) {
-                    syncPill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-950/70 border border-rose-700/60 text-xs font-semibold text-rose-200 transition';
-                    syncDot.className = 'w-2 h-2 rounded-full bg-rose-400';
-                    syncText.textContent = 'Erro na Nuvem';
-                }
+                dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+                txt.textContent = 'Erro na Nuvem';
             } else {
-                if (authBadge) {
-                    authBadge.textContent = 'Modo Local';
-                    authBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-300 border border-amber-700/50';
-                }
-                if (syncPill && syncDot && syncText) {
-                    syncPill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#10251B] hover:bg-[#1A3829] border border-amber-600/50 text-xs font-semibold text-amber-300 transition';
-                    syncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                    syncText.textContent = 'Modo Local (Conectar)';
-                }
-            }
-        }
-
-        function parseFirebaseConfigInput(rawText) {
-            let cleaned = rawText.trim();
-            const braceStart = cleaned.indexOf('{');
-            const braceEnd = cleaned.lastIndexOf('}');
-            if (braceStart !== -1 && braceEnd !== -1 && braceEnd > braceStart) {
-                cleaned = cleaned.slice(braceStart, braceEnd + 1);
-            } else if (cleaned.includes('apiKey')) {
-                cleaned = '{' + cleaned.replace(/,\s*$/, '') + '}';
-            }
-            try {
-                return JSON.parse(cleaned);
-            } catch (_) {
-                const jsonified = cleaned
-                    .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
-                    .replace(/'/g, '"')
-                    .replace(/,\s*}/g, '}');
-                return JSON.parse(jsonified);
-            }
-        }
-
-        function attachFirestoreListener() {
-            if (!db || !auth || !auth.currentUser) return;
-
-            sharedDocRef = doc(db, 'artifacts', 'nossagrana-app', 'public', 'data', 'nossoplano_shared', 'main');
-            if (unsubscribeSnapshot) unsubscribeSnapshot();
-
-            unsubscribeSnapshot = onSnapshot(sharedDocRef, async (snap) => {
-                if (snap.exists()) {
-                    const remoteData = snap.data();
-                    isRemoteUpdate = true;
-                    appState = { ...getDefaultState(), ...remoteData };
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                    cloudReadyForWrites = true;
-                    updateCloudStatusUI('connected');
-                    renderAll();
-                    isRemoteUpdate = false;
-                } else {
-                    cloudReadyForWrites = true;
-                    await saveState();
-                }
-            }, (err) => {
-                console.error('Erro no listener Firestore:', err);
-                updateCloudStatusUI('error');
-            });
-        }
-
-        async function forceManualSync() {
-            if (!hasRealFirebaseAuth) {
-                openModal('modal-firebase-setup');
-                return;
-            }
-            if (!sharedDocRef) return;
-            updateCloudStatusUI('syncing');
-            try {
-                const snap = await getDoc(sharedDocRef);
-                if (snap.exists()) {
-                    isRemoteUpdate = true;
-                    appState = { ...getDefaultState(), ...snap.data() };
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                    renderAll();
-                    isRemoteUpdate = false;
-                } else {
-                    await setDoc(sharedDocRef, appState);
-                }
-                updateCloudStatusUI('connected');
-            } catch (e) {
-                updateCloudStatusUI('error');
-                alert('Erro ao sincronizar: ' + e.message);
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                txt.textContent = 'Modo Local';
+                if (authBadge) authBadge.textContent = 'Modo Local';
             }
         }
 
         function initFirebaseSync() {
-            let cfg = null;
-            const rawCfg = localStorage.getItem(FB_CFG_KEY);
-            if (rawCfg) {
-                try {
-                    const parsed = JSON.parse(rawCfg);
-                    // Limpa automaticamente se houver a chave antiga digitada com "1" no lugar de "l"
-                    if (parsed && parsed.apiKey && parsed.apiKey.includes('UMd175')) {
-                        localStorage.removeItem(FB_CFG_KEY);
-                    } else if (parsed && parsed.apiKey && parsed.projectId) {
-                        cfg = parsed;
-                    }
-                } catch (_) { cfg = null; }
-            }
-            if (!cfg) {
-                cfg = EMBEDDED_FIREBASE_CONFIG;
-            }
-
-            if (!cfg || !cfg.apiKey || !cfg.projectId) {
-                updateCloudStatusUI('local');
-                const savedSession = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-                if (savedSession && savedSession.verifiedLocal) {
-                    loggedUser = savedSession;
-                } else {
-                    loggedUser = null;
-                }
-                updateAuthUI();
-                renderAll();
+            const cfg = getActiveFirebaseConfig();
+            if (!cfg || !cfg.apiKey) {
+                updateSyncStatusUI('local');
+                restoreLocalSessionIfAny();
                 return;
             }
 
             try {
-                const app = initializeApp(cfg);
-                auth = getAuth(app);
-                db = getFirestore(app);
+                const fbApp = initializeApp(cfg);
+                auth = getAuth(fbApp);
+                db = getFirestore(fbApp);
                 hasRealFirebaseAuth = true;
-                updateCloudStatusUI('connected');
+                sharedDocRef = doc(db, 'artifacts', 'nossa-grana', 'public', 'data', 'nossoplano_shared', 'couple_ledger');
+                updateSyncStatusUI('syncing');
 
-                onAuthStateChanged(auth, (user) => {
+                onAuthStateChanged(auth, async (user) => {
                     if (user && user.emailVerified) {
-                        const savedProfile = localStorage.getItem('nossagrana_profile_' + user.uid) || selectedAuthProfile;
+                        pendingUnverifiedUser = null;
+                        const storedSession = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
+                        const inferredProfile = storedSession.email === user.email && storedSession.profile
+                            ? storedSession.profile
+                            : (user.email?.toLowerCase().includes('ayla') ? 'ayla' : 'guilherme');
+
                         loggedUser = {
                             uid: user.uid,
-                            profile: savedProfile,
-                            name: savedProfile === 'ayla' ? 'Ayla' : 'Guilherme',
-                            email: user.email
+                            email: user.email,
+                            profile: inferredProfile,
+                            name: inferredProfile === 'ayla' ? 'Ayla' : 'Guilherme'
                         };
-                        updateAuthUI();
-                        attachFirestoreListener();
+                        localStorage.setItem(SESSION_KEY, JSON.stringify(loggedUser));
+                        showAppShell();
+                        await attachRealtimeFirestoreListener();
+                    } else if (user && !user.emailVerified) {
+                        pendingUnverifiedUser = user;
+                        loggedUser = null;
+                        showAuthScreen();
+                        document.getElementById('auth-verify-box').classList.remove('hidden');
                     } else {
                         loggedUser = null;
                         cloudReadyForWrites = false;
-                        if (unsubscribeSnapshot) unsubscribeSnapshot();
-                        updateAuthUI();
+                        if (unsubscribeSnapshot) {
+                            unsubscribeSnapshot();
+                            unsubscribeSnapshot = null;
+                        }
+                        showAuthScreen();
                     }
                 });
-            } catch (e) {
-                console.warn('Falha ao iniciar Firebase:', e);
-                updateCloudStatusUI('local');
-                loggedUser = null;
-                updateAuthUI();
+            } catch (err) {
+                console.error('Erro ao iniciar Firebase:', err);
+                hasRealFirebaseAuth = false;
+                updateSyncStatusUI('error');
+                restoreLocalSessionIfAny();
             }
         }
 
-        function saveFirebaseConfig() {
-            const txt = document.getElementById('firebase-config-textarea').value.trim();
+        async function attachRealtimeFirestoreListener() {
+            if (!sharedDocRef) return;
+            updateSyncStatusUI('syncing');
+
             try {
-                const parsed = parseFirebaseConfigInput(txt);
-                if (!parsed.apiKey || !parsed.projectId) {
-                    throw new Error('Campos apiKey ou projectId ausentes.');
+                const initialSnap = await getDoc(sharedDocRef);
+                if (initialSnap.exists()) {
+                    const remoteData = initialSnap.data();
+                    isRemoteUpdate = true;
+                    appState = { ...getDefaultState(), ...remoteData };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                    isRemoteUpdate = false;
+                    renderAll();
+                } else {
+                    await setDoc(sharedDocRef, appState);
                 }
-                localStorage.setItem(FB_CFG_KEY, JSON.stringify(parsed));
-                closeModal('modal-firebase-setup');
-                location.reload();
-            } catch (e) {
-                alert('Configuração inválida. Cole o bloco firebaseConfig = { ... } copiado do Console do Firebase.');
+                cloudReadyForWrites = true;
+                updateSyncStatusUI('synced');
+            } catch (err) {
+                console.warn('Falha na leitura inicial do Firestore:', err);
+                updateSyncStatusUI('error');
+            }
+
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+            unsubscribeSnapshot = onSnapshot(sharedDocRef, (docSnap) => {
+                if (!docSnap.exists()) return;
+                const remoteData = docSnap.data();
+                if ((remoteData.updatedAt || 0) > (appState.updatedAt || 0)) {
+                    isRemoteUpdate = true;
+                    appState = { ...getDefaultState(), ...remoteData };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                    isRemoteUpdate = false;
+                    renderAll();
+                }
+                updateSyncStatusUI('synced');
+            }, (err) => {
+                console.warn('Erro no listener em tempo real:', err);
+                updateSyncStatusUI('error');
+            });
+        }
+
+        async function forceManualSync() {
+            if (!hasRealFirebaseAuth || !sharedDocRef) {
+                openModal('modal-firebase-setup');
+                return;
+            }
+            updateSyncStatusUI('syncing');
+            try {
+                const snap = await getDoc(sharedDocRef);
+                if (snap.exists()) {
+                    const remote = snap.data();
+                    if ((remote.updatedAt || 0) >= (appState.updatedAt || 0)) {
+                        isRemoteUpdate = true;
+                        appState = { ...getDefaultState(), ...remote };
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                        isRemoteUpdate = false;
+                        renderAll();
+                    } else {
+                        await setDoc(sharedDocRef, appState, { merge: true });
+                    }
+                } else {
+                    await setDoc(sharedDocRef, appState);
+                }
+                updateSyncStatusUI('synced');
+            } catch {
+                updateSyncStatusUI('error');
             }
         }
 
-        function clearFirebaseConfig() {
-            localStorage.removeItem(FB_CFG_KEY);
-            localStorage.removeItem(SESSION_KEY);
-            closeModal('modal-firebase-setup');
-            location.reload();
+        function restoreLocalSessionIfAny() {
+            const raw = localStorage.getItem(SESSION_KEY);
+            if (!raw) {
+                showAuthScreen();
+                return;
+            }
+            try {
+                const sess = JSON.parse(raw);
+                if (sess && sess.email && sess.profile) {
+                    loggedUser = sess;
+                    showAppShell();
+                    renderAll();
+                } else {
+                    showAuthScreen();
+                }
+            } catch {
+                showAuthScreen();
+            }
         }
 
-        // --- STRICT AUTH LOGIC ---
+        // --- AUTH UI & HANDLERS ---
         function setAuthMode(mode) {
             authMode = mode;
             ['login', 'register', 'reset'].forEach(m => {
@@ -1404,141 +1279,158 @@
             document.getElementById('auth-profile-selector').classList.toggle('hidden', mode === 'reset');
             document.getElementById('auth-password-group').classList.toggle('hidden', mode === 'reset');
             document.getElementById('auth-confirm-group').classList.toggle('hidden', mode !== 'register');
-            document.getElementById('auth-verify-box').classList.add('hidden');
             document.getElementById('auth-feedback').classList.add('hidden');
 
-            const submitSpan = document.querySelector('#auth-submit-btn span');
-            if (submitSpan) {
-                submitSpan.textContent = mode === 'login'
-                    ? 'Entrar no Nossa Grana'
-                    : (mode === 'register' ? 'Criar Conta & Confirmar' : 'Enviar Link de Nova Senha');
-            }
+            const submitText = document.querySelector('#auth-submit-btn span');
+            if (mode === 'login') submitText.textContent = 'Entrar no Nossa Grana';
+            if (mode === 'register') submitText.textContent = 'Criar Conta & Confirmar';
+            if (mode === 'reset') submitText.textContent = 'Enviar E-mail de Recuperação';
         }
 
         function selectAuthProfile(profile) {
             selectedAuthProfile = profile;
-            const gBtn = document.getElementById('profile-btn-guilherme');
-            const aBtn = document.getElementById('profile-btn-ayla');
-            if (gBtn && aBtn) {
-                gBtn.className = profile === 'guilherme'
-                    ? 'flex items-center gap-2.5 p-3 rounded-2xl border-2 border-[#F4D078] bg-[#214735] text-white transition text-left'
-                    : 'flex items-center gap-2.5 p-3 rounded-2xl border-2 border-[#2A5440] bg-[#142C20] text-emerald-100/80 hover:border-emerald-600 transition text-left';
-                aBtn.className = profile === 'ayla'
-                    ? 'flex items-center gap-2.5 p-3 rounded-2xl border-2 border-[#F4D078] bg-[#214735] text-white transition text-left'
-                    : 'flex items-center gap-2.5 p-3 rounded-2xl border-2 border-[#2A5440] bg-[#142C20] text-emerald-100/80 hover:border-emerald-600 transition text-left';
+            const btnG = document.getElementById('profile-btn-guilherme');
+            const btnA = document.getElementById('profile-btn-ayla');
+            if (profile === 'guilherme') {
+                btnG.className = 'flex items-center gap-2.5 p-3 rounded-2xl border-2 border-[#F4D078] bg-[#214735] text-white transition text-left';
+                btnA.className = 'flex items-center gap-2.5 p-3 rounded-2xl border-2 border-[#2A5440] bg-[#142C20] text-emerald-100/80 hover:border-emerald-600 transition text-left';
+            } else {
+                btnA.className = 'flex items-center gap-2.5 p-3 rounded-2xl border-2 border-[#F4D078] bg-[#214735] text-white transition text-left';
+                btnG.className = 'flex items-center gap-2.5 p-3 rounded-2xl border-2 border-[#2A5440] bg-[#142C20] text-emerald-100/80 hover:border-emerald-600 transition text-left';
             }
         }
 
         function showAuthFeedback(msg, isError = true) {
             const box = document.getElementById('auth-feedback');
-            if (!box) return;
             box.textContent = msg;
-            box.className = `text-xs p-3 rounded-xl ${isError ? 'bg-rose-500/20 border border-rose-400/40 text-rose-100' : 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-100'}`;
-            box.classList.remove('hidden');
+            box.className = isError
+                ? 'text-xs p-3 rounded-xl bg-rose-950/80 border border-rose-700/70 text-rose-200 block'
+                : 'text-xs p-3 rounded-xl bg-emerald-950/90 border border-emerald-600/70 text-emerald-200 block';
         }
 
         async function handleAuthSubmit(e) {
             e.preventDefault();
             const email = document.getElementById('auth-email').value.trim().toLowerCase();
             const password = document.getElementById('auth-password').value;
-            const confirm = document.getElementById('auth-password-confirm').value;
+            const confirmPass = document.getElementById('auth-password-confirm').value;
 
-            if (!email) {
-                showAuthFeedback('Informe seu e-mail.');
-                return;
-            }
+            if (!email) return;
 
             if (hasRealFirebaseAuth && auth) {
-                if (authMode === 'reset') {
-                    try {
+                try {
+                    if (authMode === 'reset') {
                         await sendPasswordResetEmail(auth, email);
-                        showAuthFeedback('Link de redefinição enviado para seu e-mail! Verifique a caixa de entrada e spam.', false);
-                    } catch (err) {
-                        showAuthFeedback('Erro ao enviar e-mail de recuperação: ' + err.message, true);
-                    }
-                    return;
-                }
-
-                if (!password || password.length < 6) {
-                    showAuthFeedback('A senha deve ter pelo menos 6 caracteres.');
-                    return;
-                }
-
-                if (authMode === 'register') {
-                    if (password !== confirm) {
-                        showAuthFeedback('As senhas não coincidem.');
+                        showAuthFeedback('E-mail de recuperação enviado! Verifique sua caixa de entrada e spam.', false);
                         return;
                     }
-                    try {
-                        const cred = await createUserWithEmailAndPassword(auth, email, password);
-                        localStorage.setItem('nossagrana_profile_' + cred.user.uid, selectedAuthProfile);
-                        await sendEmailVerification(cred.user);
-                        pendingUnverifiedUser = cred.user;
-                        document.getElementById('auth-verify-box').classList.remove('hidden');
-                        showAuthFeedback('Conta criada! Clique no link enviado para seu e-mail para liberar o acesso.', false);
-                    } catch (err) {
-                        showAuthFeedback('Erro ao criar conta: ' + err.message);
-                    }
-                    return;
-                }
 
-                try {
+                    if (password.length < 6) {
+                        showAuthFeedback('A senha deve ter no mínimo 6 caracteres.');
+                        return;
+                    }
+
+                    if (authMode === 'register') {
+                        if (password !== confirmPass) {
+                            showAuthFeedback('As senhas digitadas não conferem.');
+                            return;
+                        }
+                        const cred = await createUserWithEmailAndPassword(auth, email, password);
+                        pendingUnverifiedUser = cred.user;
+                        localStorage.setItem(SESSION_KEY, JSON.stringify({
+                            email,
+                            profile: selectedAuthProfile,
+                            name: selectedAuthProfile === 'ayla' ? 'Ayla' : 'Guilherme'
+                        }));
+                        await sendEmailVerification(cred.user);
+                        document.getElementById('auth-verify-box').classList.remove('hidden');
+                        showAuthFeedback('Conta criada! Clique no link enviado para seu e-mail para ativar o acesso.', false);
+                        return;
+                    }
+
                     const cred = await signInWithEmailAndPassword(auth, email, password);
-                    localStorage.setItem('nossagrana_profile_' + cred.user.uid, selectedAuthProfile);
                     if (!cred.user.emailVerified) {
                         pendingUnverifiedUser = cred.user;
                         document.getElementById('auth-verify-box').classList.remove('hidden');
                         showAuthFeedback('Seu e-mail ainda não foi confirmado. Verifique sua caixa de entrada.');
                         return;
                     }
+
+                    loggedUser = {
+                        uid: cred.user.uid,
+                        email: cred.user.email,
+                        profile: selectedAuthProfile,
+                        name: selectedAuthProfile === 'ayla' ? 'Ayla' : 'Guilherme'
+                    };
+                    localStorage.setItem(SESSION_KEY, JSON.stringify(loggedUser));
+                    showAppShell();
+                    await attachRealtimeFirestoreListener();
                 } catch (err) {
-                    showAuthFeedback('E-mail ou senha incorretos.');
+                    const code = err?.code || '';
+                    if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) {
+                        showAuthFeedback('E-mail ou senha incorretos.');
+                    } else if (code.includes('email-already-in-use')) {
+                        showAuthFeedback('Este e-mail já está cadastrado. Use a aba "Entrar".');
+                    } else {
+                        showAuthFeedback('Erro de autenticação: ' + (err.message || code));
+                    }
                 }
                 return;
             }
 
+            // Fallback seguro caso o Firebase esteja offline
             const localUsers = JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || '{}');
-
-            if (authMode === 'reset') {
-                showAuthFeedback('No Modo Local, conecte o Firebase para recuperação por e-mail ou crie uma nova conta para redefinir neste aparelho.', true);
-                return;
-            }
-
-            if (!password || password.length < 6) {
-                showAuthFeedback('A senha deve ter pelo menos 6 caracteres.');
-                return;
-            }
-
-            const pwdHash = await hashPassword(password);
-
             if (authMode === 'register') {
-                if (password !== confirm) {
-                    showAuthFeedback('As senhas não coincidem.');
+                if (password.length < 6) {
+                    showAuthFeedback('A senha deve ter no mínimo 6 caracteres.');
                     return;
                 }
-                localUsers[selectedAuthProfile] = { email, pwdHash };
+                if (password !== confirmPass) {
+                    showAuthFeedback('As senhas não conferem.');
+                    return;
+                }
+                const hash = await sha256(password);
+                localUsers[selectedAuthProfile] = { email, hash };
                 localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(localUsers));
-                completeLocalLogin(selectedAuthProfile, email);
-                return;
+                loggedUser = {
+                    email,
+                    profile: selectedAuthProfile,
+                    name: selectedAuthProfile === 'ayla' ? 'Ayla' : 'Guilherme'
+                };
+                localStorage.setItem(SESSION_KEY, JSON.stringify(loggedUser));
+                showAppShell();
+                renderAll();
+            } else if (authMode === 'login') {
+                const record = localUsers[selectedAuthProfile];
+                if (!record) {
+                    showAuthFeedback('Nenhuma conta criada para este perfil ainda. Clique em "Criar Conta".');
+                    return;
+                }
+                const hash = await sha256(password);
+                if (record.email !== email || record.hash !== hash) {
+                    showAuthFeedback('E-mail ou senha inválidos.');
+                    return;
+                }
+                loggedUser = {
+                    email,
+                    profile: selectedAuthProfile,
+                    name: selectedAuthProfile === 'ayla' ? 'Ayla' : 'Guilherme'
+                };
+                localStorage.setItem(SESSION_KEY, JSON.stringify(loggedUser));
+                showAppShell();
+                renderAll();
+            } else {
+                showAuthFeedback('Conecte o Firebase para recuperar senha por e-mail.');
             }
-
-            const record = localUsers[selectedAuthProfile];
-            if (!record) {
-                showAuthFeedback(`Nenhuma senha cadastrada ainda para ${selectedAuthProfile === 'ayla' ? 'Ayla' : 'Guilherme'}. Clique na aba "Criar Conta" acima para definir sua senha.`);
-                return;
-            }
-            if (record.email !== email || record.pwdHash !== pwdHash) {
-                showAuthFeedback('E-mail ou senha incorretos. Acesso bloqueado.');
-                return;
-            }
-
-            completeLocalLogin(selectedAuthProfile, email);
         }
 
         async function resendVerificationEmail() {
             if (pendingUnverifiedUser) {
-                await sendEmailVerification(pendingUnverifiedUser);
-                showAuthFeedback('E-mail de verificação reenviado!', false);
+                try {
+                    await sendEmailVerification(pendingUnverifiedUser);
+                    showAuthFeedback('Novo link de confirmação enviado!', false);
+                } catch (err) {
+                    showAuthFeedback('Aguarde alguns instantes antes de reenviar: ' + err.message);
+                }
             }
         }
 
@@ -1546,80 +1438,66 @@
             if (pendingUnverifiedUser) {
                 await pendingUnverifiedUser.reload();
                 if (pendingUnverifiedUser.emailVerified) {
-                    localStorage.setItem('nossagrana_profile_' + pendingUnverifiedUser.uid, selectedAuthProfile);
+                    document.getElementById('auth-verify-box').classList.add('hidden');
                     loggedUser = {
                         uid: pendingUnverifiedUser.uid,
+                        email: pendingUnverifiedUser.email,
                         profile: selectedAuthProfile,
-                        name: selectedAuthProfile === 'ayla' ? 'Ayla' : 'Guilherme',
-                        email: pendingUnverifiedUser.email
+                        name: selectedAuthProfile === 'ayla' ? 'Ayla' : 'Guilherme'
                     };
-                    updateAuthUI();
-                    attachFirestoreListener();
+                    localStorage.setItem(SESSION_KEY, JSON.stringify(loggedUser));
+                    showAppShell();
+                    await attachRealtimeFirestoreListener();
                 } else {
-                    showAuthFeedback('Ainda não consta como verificado. Clique no link enviado ao seu e-mail.');
+                    showAuthFeedback('Ainda consta como não verificado. Clique no link recebido no e-mail.');
                 }
             }
         }
 
-        function completeLocalLogin(profile, email) {
-            loggedUser = {
-                profile,
-                name: profile === 'ayla' ? 'Ayla' : 'Guilherme',
-                email,
-                verifiedLocal: true
-            };
-            localStorage.setItem(SESSION_KEY, JSON.stringify(loggedUser));
-            updateAuthUI();
-            renderAll();
-        }
-
         async function logoutUser() {
-            if (hasRealFirebaseAuth && auth) {
-                await signOut(auth).catch(() => {});
-            }
+            localStorage.removeItem(SESSION_KEY);
             loggedUser = null;
             cloudReadyForWrites = false;
-            localStorage.removeItem(SESSION_KEY);
-            updateAuthUI();
-        }
-
-        function updateAuthUI() {
-            const authScreen = document.getElementById('auth-screen');
-            const appShell = document.getElementById('app-shell');
-            const headerName = document.getElementById('header-logged-name');
-            if (!loggedUser) {
-                authScreen.classList.remove('hidden');
-                appShell.classList.add('hidden');
-            } else {
-                authScreen.classList.add('hidden');
-                appShell.classList.remove('hidden');
-                if (headerName) headerName.textContent = loggedUser.name;
+            if (auth && hasRealFirebaseAuth) {
+                await signOut(auth);
             }
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            showAuthScreen();
         }
 
-        // --- NAVIGATION & VIEW MODES ---
+        function showAuthScreen() {
+            document.getElementById('auth-screen').classList.remove('hidden');
+            document.getElementById('app-shell').classList.add('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function showAppShell() {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+            const nameEl = document.getElementById('header-logged-name');
+            if (nameEl && loggedUser) nameEl.textContent = loggedUser.name;
+            renderAll();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // --- NAVIGATION & FILTERS ---
         function switchTab(tab) {
             currentTab = tab;
             ['dashboard', 'transactions', 'future', 'income', 'manage'].forEach(t => {
                 const sec = document.getElementById(`tab-${t}`);
+                const dBtn = document.getElementById(`nav-${t}`);
+                const mBtn = document.getElementById(`mnav-${t}`);
                 if (sec) sec.classList.toggle('hidden', t !== tab);
-
-                const navBtn = document.getElementById(`nav-${t}`);
-                if (navBtn) {
-                    navBtn.className = t === tab
+                if (dBtn) {
+                    dBtn.className = t === tab
                         ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#26523E] text-white transition'
                         : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-emerald-100/75 hover:text-white transition';
                 }
-
-                const mnavBtn = document.getElementById(`mnav-${t}`);
-                if (mnavBtn) {
-                    mnavBtn.className = t === tab
+                if (mBtn) {
+                    mBtn.className = t === tab
                         ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#26523E] text-white shrink-0'
                         : 'px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-100/75 shrink-0';
                 }
             });
-
             renderAll();
         }
 
@@ -1628,7 +1506,7 @@
             document.body.classList.toggle('privacy-active', privacyMode);
             const icon = document.getElementById('privacy-icon');
             if (icon) icon.setAttribute('data-lucide', privacyMode ? 'eye-off' : 'eye');
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
             renderAll();
         }
 
@@ -1642,53 +1520,51 @@
                         : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-900 transition';
                 }
             });
-            renderAll();
+            renderDashboard();
         }
 
         function changeMonth(delta) {
             const [y, m] = currentMonth.split('-').map(Number);
-            const dt = new Date(y, m - 1 + delta, 1);
-            currentMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+            const d = new Date(y, m - 1 + delta, 1);
+            currentMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
             renderAll();
-        }
-
-        function addMonthsToYM(ym, add) {
-            const [y, m] = ym.split('-').map(Number);
-            const dt = new Date(y, m - 1 + add, 1);
-            return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
         }
 
         function formatMonthLabel(ym) {
             const [y, m] = ym.split('-').map(Number);
-            const dt = new Date(y, m - 1, 1);
-            return dt.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+            const date = new Date(y, m - 1, 1);
+            return date.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
         }
 
         function formatBRL(val) {
             return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         }
 
-        // --- INCOME & PAYSLIP PDF ---
+        function addMonthsToYM(ym, add) {
+            const [y, m] = ym.split('-').map(Number);
+            const d = new Date(y, m - 1 + add, 1);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        }
+
+        // --- INCOME MANAGEMENT ---
         function getMonthIncome(ym) {
-            const base = appState.incomes[ym] || { guilherme: 4500, ayla: 4000 };
+            const base = appState.monthlyIncomes[ym] || { guilherme: 4500, ayla: 4000 };
             const extras = (appState.extraIncomes || []).filter(e => e.month === ym);
             const extraG = extras.filter(e => e.owner === 'guilherme').reduce((s, e) => s + Number(e.amount), 0);
             const extraA = extras.filter(e => e.owner === 'ayla').reduce((s, e) => s + Number(e.amount), 0);
-            return {
-                guilherme: Number(base.guilherme || 0) + extraG,
-                ayla: Number(base.ayla || 0) + extraA,
-                baseGuilherme: Number(base.guilherme || 0),
-                baseAyla: Number(base.ayla || 0),
-                total: Number(base.guilherme || 0) + Number(base.ayla || 0) + extraG + extraA
-            };
+            const g = Number(base.guilherme || 0) + extraG;
+            const a = Number(base.ayla || 0) + extraA;
+            return { guilherme: g, ayla: a, total: g + a, baseG: Number(base.guilherme || 0), baseA: Number(base.ayla || 0) };
         }
 
-        function updateQuickIncome(owner, val) {
-            if (!appState.incomes[currentMonth]) {
-                appState.incomes[currentMonth] = { guilherme: 4500, ayla: 4000 };
+        function updateQuickIncome(owner, rawVal) {
+            const val = Math.max(0, parseFloat(rawVal) || 0);
+            if (!appState.monthlyIncomes[currentMonth]) {
+                appState.monthlyIncomes[currentMonth] = { guilherme: 4500, ayla: 4000 };
             }
-            appState.incomes[currentMonth][owner] = parseFloat(val) || 0;
+            appState.monthlyIncomes[currentMonth][owner] = val;
             saveState();
+            renderAll();
         }
 
         function addExtraIncome(e) {
@@ -1696,10 +1572,10 @@
             const owner = document.getElementById('extra-income-owner').value;
             const amount = parseFloat(document.getElementById('extra-income-amount').value);
             const desc = document.getElementById('extra-income-desc').value.trim();
-            if (!amount || !desc) return;
+            if (!amount || amount <= 0 || !desc) return;
 
             appState.extraIncomes.push({
-                id: 'ext_' + Date.now(),
+                id: 'inc-' + Date.now(),
                 month: currentMonth,
                 owner,
                 amount,
@@ -1708,72 +1584,75 @@
             document.getElementById('extra-income-amount').value = '';
             document.getElementById('extra-income-desc').value = '';
             saveState();
+            renderAll();
         }
 
         function deleteExtraIncome(id) {
             appState.extraIncomes = appState.extraIncomes.filter(i => i.id !== id);
             saveState();
+            renderAll();
+        }
+
+        // --- PDF PAYSLIP PARSER ---
+        async function extractNetSalaryFromPDF(file) {
+            if (!window.pdfjsLib) return null;
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            let fullText = '';
+            for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                const content = await page.getTextContent();
+                fullText += content.items.map(item => item.str).join(' ') + '\n';
+            }
+
+            const netRegex = /(?:l[ií]quido|valor\s+l[ií]quido|total\s+l[ií]quido)[^\d]{0,30}(\d{1,3}(?:\.\d{3})*,\d{2})/i;
+            const match = fullText.match(netRegex);
+            if (match && match[1]) {
+                return parseFloat(match[1].replace(/\./g, '').replace(',', '.'));
+            }
+
+            const allMoney = [...fullText.matchAll(/(\d{1,3}(?:\.\d{3})*,\d{2})/g)]
+                .map(m => parseFloat(m[1].replace(/\./g, '').replace(',', '.')))
+                .filter(n => n > 500 && n < 100000);
+            if (allMoney.length > 0) {
+                allMoney.sort((a, b) => b - a);
+                return allMoney[Math.min(1, allMoney.length - 1)];
+            }
+            return null;
         }
 
         async function handleQuickPayslipPDF(event, owner) {
-            const file = event.target.files[0];
+            const file = event.target.files?.[0];
             if (!file) return;
-            await parsePayslipPDF(file, owner, currentMonth);
+            const val = await extractNetSalaryFromPDF(file);
+            if (val && val > 0) {
+                updateQuickIncome(owner, val);
+            }
             event.target.value = '';
         }
 
         async function handlePayslipUpload(event) {
-            const file = event.target.files[0];
+            const file = event.target.files?.[0];
             if (!file) return;
             const owner = document.getElementById('payslip-owner').value;
-            const month = document.getElementById('payslip-month').value || currentMonth;
-            await parsePayslipPDF(file, owner, month);
-            event.target.value = '';
-        }
+            const ym = document.getElementById('payslip-month').value || currentMonth;
+            const box = document.getElementById('payslip-result-box');
 
-        async function parsePayslipPDF(file, owner, targetMonth) {
-            try {
-                const arrayBuffer = await file.arrayBuffer();
-                if (typeof pdfjsLib !== 'undefined') {
-                    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-                    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-                    let fullText = '';
-                    for (let p = 1; p <= pdf.numPages; p++) {
-                        const page = await pdf.getPage(p);
-                        const content = await page.getTextContent();
-                        fullText += ' ' + content.items.map(i => i.str).join(' ');
-                    }
-
-                    const matches = [...fullText.matchAll(/(\d{1,3}(?:\.\d{3})*,\d{2})/g)].map(m =>
-                        parseFloat(m[1].replace(/\./g, '').replace(',', '.'))
-                    ).filter(n => n > 500 && n < 100000);
-
-                    let detected = matches.length ? matches[matches.length - 1] : 0;
-                    const netMatch = fullText.match(/(?:l[ií]quido|total\s+l[ií]quido|valor\s+l[ií]quido)[^\d]{0,25}(\d{1,3}(?:\.\d{3})*,\d{2})/i);
-                    if (netMatch) {
-                        detected = parseFloat(netMatch[1].replace(/\./g, '').replace(',', '.'));
-                    }
-
-                    if (detected > 0) {
-                        if (!appState.incomes[targetMonth]) {
-                            appState.incomes[targetMonth] = { guilherme: 4500, ayla: 4000 };
-                        }
-                        appState.incomes[targetMonth][owner] = detected;
-                        await saveState();
-                        const resBox = document.getElementById('payslip-result-box');
-                        if (resBox) {
-                            resBox.classList.remove('hidden');
-                            resBox.innerHTML = `<strong>Holerite processado!</strong> Valor líquido identificado para <strong>${owner === 'ayla' ? 'Ayla' : 'Guilherme'}</strong> em ${formatMonthLabel(targetMonth)}: <strong>${formatBRL(detected)}</strong>.`;
-                        }
-                        alert(`Holerite importado com sucesso! Salário líquido registrado: ${formatBRL(detected)}`);
-                        return;
-                    }
+            const val = await extractNetSalaryFromPDF(file);
+            box.classList.remove('hidden');
+            if (val && val > 0) {
+                if (!appState.monthlyIncomes[ym]) {
+                    appState.monthlyIncomes[ym] = { guilherme: 4500, ayla: 4000 };
                 }
-                alert('Não foi possível identificar o valor líquido automaticamente neste PDF. Você pode digitar o valor diretamente no card de renda.');
-            } catch (err) {
-                console.warn('Erro PDF:', err);
-                alert('Erro ao ler PDF do holerite.');
+                appState.monthlyIncomes[ym][owner] = val;
+                saveState();
+                renderAll();
+                box.innerHTML = `<div class="font-bold text-emerald-900">Holerite lido com sucesso!</div><div>Salário líquido de <strong>${formatBRL(val)}</strong> aplicado para <strong>${owner === 'ayla' ? 'Ayla' : 'Guilherme'}</strong> em <strong>${formatMonthLabel(ym)}</strong>.</div>`;
+            } else {
+                box.innerHTML = `<div class="font-bold text-amber-900">Não foi possível identificar o valor líquido automaticamente neste PDF.</div><div>Você pode digitar o valor diretamente no card de renda da Visão Geral.</div>`;
             }
+            event.target.value = '';
         }
 
         // --- CARDS & CATEGORIES MANAGEMENT ---
@@ -1782,15 +1661,21 @@
             const name = document.getElementById('card-name-input').value.trim();
             const closingDay = parseInt(document.getElementById('card-closing-input').value, 10);
             if (!name || !closingDay) return;
-            appState.cards.push({ id: 'card_' + Date.now(), name, closingDay });
+            appState.cards.push({
+                id: 'card-' + Date.now(),
+                name,
+                closingDay: Math.min(31, Math.max(1, closingDay))
+            });
             document.getElementById('card-name-input').value = '';
             document.getElementById('card-closing-input').value = '';
             saveState();
+            renderAll();
         }
 
         function deleteCreditCard(id) {
             appState.cards = appState.cards.filter(c => c.id !== id);
             saveState();
+            renderAll();
         }
 
         function addCategory(e) {
@@ -1798,40 +1683,52 @@
             const name = document.getElementById('cat-name-input').value.trim();
             const bucket = document.getElementById('cat-bucket-input').value;
             if (!name) return;
-            appState.categories.push({ id: 'cat_' + Date.now(), name, bucket });
+            appState.categories.push({
+                id: 'cat-' + Date.now(),
+                name,
+                bucket
+            });
             document.getElementById('cat-name-input').value = '';
             saveState();
+            renderAll();
         }
 
         function deleteCategory(id) {
-            if (appState.categories.length <= 1) return alert('Mantenha pelo menos uma categoria.');
             appState.categories = appState.categories.filter(c => c.id !== id);
             saveState();
+            renderAll();
         }
 
         // --- 6-STEP EXPENSE WIZARD ---
+        function calculateBillingMonth(purchaseDateStr, closingDay) {
+            const [y, m, d] = purchaseDateStr.split('-').map(Number);
+            const baseYM = `${y}-${String(m).padStart(2, '0')}`;
+            return d >= closingDay ? addMonthsToYM(baseYM, 1) : baseYM;
+        }
+
         function openExpenseWizard() {
-            if (!loggedUser) return;
             wizardStep = 1;
             wizardData = {
                 amount: 0,
                 date: new Date().toISOString().slice(0, 10),
                 desc: '',
-                category: appState.categories[0]?.name || 'Geral',
+                category: appState.categories[0]?.name || 'Outros',
                 tag: '',
                 method: 'pix',
                 cardId: appState.cards[0]?.id || '',
                 installments: 1
             };
+
             document.getElementById('wiz-amount').value = '';
             document.getElementById('wiz-date').value = wizardData.date;
             document.getElementById('wiz-desc').value = '';
             document.getElementById('wiz-tag').value = '';
-            document.getElementById('wizard-user-badge').textContent = loggedUser.name;
+            document.getElementById('wizard-user-badge').textContent = loggedUser?.name || 'Guilherme';
 
             const catGrid = document.getElementById('wiz-category-grid');
             catGrid.innerHTML = appState.categories.map(c => `
-                <button type="button" onclick="selectWizardCategory('${c.name.replace(/'/g, "\\'")}', this)" class="wiz-cat-btn p-3 rounded-xl border text-left text-xs font-bold transition ${c.name === wizardData.category ? 'border-[#173326] bg-emerald-50 text-emerald-950' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}">
+                <button type="button" onclick="selectWizardCategory('${c.name.replace(/'/g, "\\'")}')"
+                    class="wiz-cat-btn p-3 rounded-2xl border-2 ${c.name === wizardData.category ? 'border-[#173326] bg-emerald-50 text-emerald-950' : 'border-slate-200 bg-white text-slate-700'} text-xs font-bold text-left transition">
                     ${c.name}
                 </button>
             `).join('');
@@ -1840,21 +1737,21 @@
             cardSel.innerHTML = appState.cards.map(c => `<option value="${c.id}">${c.name} (Fecha dia ${c.closingDay})</option>`).join('');
 
             const instSel = document.getElementById('wiz-installments-count');
-            instSel.innerHTML = Array.from({ length: 23 }, (_, i) => i + 2).map(n => `<option value="${n}">${n}x</option>`).join('');
+            instSel.innerHTML = Array.from({ length: 23 }, (_, i) => i + 2).map(n => `<option value="${n}">${n}x parcelas</option>`).join('');
+            document.getElementById('wiz-installment-mode').value = 'single';
+            document.getElementById('wiz-installments-count-wrap').classList.add('hidden');
 
             selectWizardMethod('pix');
             renderWizardStep();
             openModal('modal-expense-wizard');
         }
 
-        function selectWizardCategory(catName, btnEl) {
+        function selectWizardCategory(catName) {
             wizardData.category = catName;
-            document.querySelectorAll('.wiz-cat-btn').forEach(b => {
-                b.className = 'wiz-cat-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-left text-xs font-bold transition';
+            document.querySelectorAll('.wiz-cat-btn').forEach(btn => {
+                const active = btn.textContent.trim() === catName;
+                btn.className = `wiz-cat-btn p-3 rounded-2xl border-2 ${active ? 'border-[#173326] bg-emerald-50 text-emerald-950' : 'border-slate-200 bg-white text-slate-700'} text-xs font-bold text-left transition`;
             });
-            if (btnEl) {
-                btnEl.className = 'wiz-cat-btn p-3 rounded-xl border-2 border-[#173326] bg-emerald-50 text-emerald-950 text-left text-xs font-bold transition';
-            }
         }
 
         function selectWizardMethod(method) {
@@ -1875,34 +1772,30 @@
             updateWizardBillingPreview();
         }
 
-        function computeBillingStartMonth(purchaseDateStr, closingDay) {
-            const [y, m, d] = purchaseDateStr.split('-').map(Number);
-            const baseYM = `${y}-${String(m).padStart(2, '0')}`;
-            return d >= closingDay ? addMonthsToYM(baseYM, 1) : baseYM;
-        }
-
         function updateWizardBillingPreview() {
             const cardId = document.getElementById('wiz-card-select').value;
-            const card = appState.cards.find(c => c.id === cardId) || { name: 'Cartão', closingDay: 10 };
+            const card = appState.cards.find(c => c.id === cardId);
             const mode = document.getElementById('wiz-installment-mode').value;
             const count = mode === 'installments' ? parseInt(document.getElementById('wiz-installments-count').value, 10) : 1;
-            const startMonth = computeBillingStartMonth(wizardData.date, card.closingDay);
-            const parcelVal = wizardData.amount / count;
+            const firstBill = card ? calculateBillingMonth(wizardData.date, card.closingDay) : wizardData.date.slice(0, 7);
+            const perInstallment = wizardData.amount / count;
 
-            const prev = document.getElementById('wiz-billing-preview');
-            if (prev) {
-                prev.innerHTML = `Compra em <strong>${wizardData.date.split('-').reverse().join('/')}</strong> • Cartão fecha dia <strong>${card.closingDay}</strong>.<br>1ª parcela entra na fatura de <strong>${formatMonthLabel(startMonth)}</strong> (${count}x de <strong>${formatBRL(parcelVal)}</strong>).`;
+            const preview = document.getElementById('wiz-billing-preview');
+            if (preview) {
+                preview.innerHTML = card
+                    ? `Compra em <strong>${wizardData.date.split('-').reverse().join('/')}</strong> (fechamento dia <strong>${card.closingDay}</strong>): primeira cobrança na fatura de <strong>${formatMonthLabel(firstBill)}</strong> (${count}x de <strong>${formatBRL(perInstallment)}</strong>).`
+                    : 'Cadastre um cartão na aba Cartões & Categorias.';
             }
         }
 
         function renderWizardStep() {
             const titles = [
-                '1. Qual o valor gasto?',
-                '2. Qual foi o gasto?',
-                '3. Escolha a Categoria (Obrigatória)',
-                '4. Adicionar Tag do Projeto (Opcional)',
-                '5. Qual a forma de pagamento?',
-                wizardData.method === 'credit' ? '6. Detalhes do Cartão & Parcelas' : '6. Confirmar Lançamento'
+                'Qual o valor do gasto?',
+                'Qual foi o gasto?',
+                'Qual a categoria?',
+                'Deseja adicionar uma Tag?',
+                'Como foi pago?',
+                'Revisão & Confirmação'
             ];
             document.getElementById('wizard-step-num').textContent = wizardStep;
             document.getElementById('wizard-step-title').textContent = titles[wizardStep - 1];
@@ -1912,22 +1805,22 @@
                 document.getElementById(`wstep-${s}`).classList.toggle('hidden', s !== wizardStep);
             }
 
-            document.getElementById('wiz-btn-prev').classList.toggle('invisible', wizardStep === 1);
-            document.getElementById('wiz-btn-next').textContent = wizardStep === 6 ? 'Confirmar & Salvar' : 'Continuar';
+            document.getElementById('wiz-btn-prev').style.visibility = wizardStep === 1 ? 'hidden' : 'visible';
+            document.getElementById('wiz-btn-next').textContent = wizardStep === 6 ? 'Salvar Lançamento' : 'Continuar';
 
             if (wizardStep === 6) {
                 const isCredit = wizardData.method === 'credit';
                 document.getElementById('wstep-6-credit').classList.toggle('hidden', !isCredit);
                 if (isCredit) updateWizardBillingPreview();
 
-                const methodLabel = wizardData.method === 'pix' ? 'Pix / Débito' : (wizardData.method === 'credit' ? 'Cartão de Crédito' : 'Dinheiro');
+                const methodLabel = wizardData.method === 'pix' ? 'Pix / Débito' : wizardData.method === 'credit' ? 'Cartão de Crédito' : 'Dinheiro';
                 document.getElementById('wstep-6-confirm').innerHTML = `
-                    <div class="flex justify-between"><span>Responsável:</span><strong>${loggedUser?.name || 'Guilherme'}</strong></div>
-                    <div class="flex justify-between"><span>Valor Total:</span><strong>${formatBRL(wizardData.amount)}</strong></div>
-                    <div class="flex justify-between"><span>Descrição:</span><strong>${wizardData.desc}</strong></div>
-                    <div class="flex justify-between"><span>Categoria:</span><strong>${wizardData.category}</strong></div>
-                    ${wizardData.tag ? `<div class="flex justify-between"><span>Tag:</span><strong>#${wizardData.tag}</strong></div>` : ''}
-                    <div class="flex justify-between"><span>Pagamento:</span><strong>${methodLabel}</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Responsável:</span><strong>${loggedUser?.name || 'Guilherme'}</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Descrição:</span><strong>${wizardData.desc}</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Valor Total:</span><strong class="text-emerald-800">${formatBRL(wizardData.amount)}</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Categoria:</span><strong>${wizardData.category}</strong></div>
+                    ${wizardData.tag ? `<div class="flex justify-between"><span class="text-slate-500">Tag:</span><strong>#${wizardData.tag}</strong></div>` : ''}
+                    <div class="flex justify-between"><span class="text-slate-500">Pagamento:</span><strong>${methodLabel}</strong></div>
                 `;
             }
         }
@@ -1942,19 +1835,25 @@
         function nextWizardStep() {
             if (wizardStep === 1) {
                 const val = parseFloat(document.getElementById('wiz-amount').value);
-                if (!val || val <= 0) return alert('Informe um valor válido.');
+                if (!val || val <= 0) {
+                    document.getElementById('wiz-amount').focus();
+                    return;
+                }
                 wizardData.amount = val;
                 wizardData.date = document.getElementById('wiz-date').value || new Date().toISOString().slice(0, 10);
             } else if (wizardStep === 2) {
                 const desc = document.getElementById('wiz-desc').value.trim();
-                if (!desc) return alert('Informe qual foi o gasto.');
+                if (!desc) {
+                    document.getElementById('wiz-desc').focus();
+                    return;
+                }
                 wizardData.desc = desc;
             } else if (wizardStep === 3) {
-                if (!wizardData.category) return alert('Selecione uma categoria.');
+                if (!wizardData.category) return;
             } else if (wizardStep === 4) {
                 wizardData.tag = document.getElementById('wiz-tag').value.trim().replace(/^#/, '');
             } else if (wizardStep === 6) {
-                commitWizardTransaction();
+                finalizeWizardExpense();
                 return;
             }
 
@@ -1962,108 +1861,108 @@
             renderWizardStep();
         }
 
-        async function commitWizardTransaction() {
+        function finalizeWizardExpense() {
             const owner = loggedUser?.profile || 'guilherme';
-            const groupId = 'grp_' + Date.now();
+            const groupId = 'grp-' + Date.now();
 
             if (wizardData.method === 'credit') {
                 const cardId = document.getElementById('wiz-card-select').value;
-                const card = appState.cards.find(c => c.id === cardId) || { id: 'c_default', name: 'Cartão', closingDay: 10 };
+                const card = appState.cards.find(c => c.id === cardId) || { id: 'card-default', name: 'Cartão', closingDay: 10 };
                 const mode = document.getElementById('wiz-installment-mode').value;
                 const count = mode === 'installments' ? parseInt(document.getElementById('wiz-installments-count').value, 10) : 1;
-                const startYM = computeBillingStartMonth(wizardData.date, card.closingDay);
-                const parcelAmount = Number((wizardData.amount / count).toFixed(2));
+                const firstBillingMonth = calculateBillingMonth(wizardData.date, card.closingDay);
+                const installmentValue = Number((wizardData.amount / count).toFixed(2));
 
                 for (let i = 0; i < count; i++) {
-                    const billingYM = addMonthsToYM(startYM, i);
+                    const billYM = addMonthsToYM(firstBillingMonth, i);
                     appState.transactions.push({
-                        id: `${groupId}_${i + 1}`,
+                        id: `${groupId}-${i + 1}`,
                         groupId,
                         owner,
                         date: wizardData.date,
-                        billingMonth: billingYM,
+                        billingMonth: billYM,
                         desc: count > 1 ? `${wizardData.desc} (${i + 1}/${count})` : wizardData.desc,
-                        amount: parcelAmount,
+                        amount: installmentValue,
                         category: wizardData.category,
                         tag: wizardData.tag,
                         method: 'credit',
+                        cardId: card.id,
                         cardName: card.name,
-                        installmentCurrent: i + 1,
+                        installmentIndex: i + 1,
                         installmentTotal: count
                     });
                 }
             } else {
-                const billingYM = wizardData.date.slice(0, 7);
                 appState.transactions.push({
                     id: groupId,
                     groupId,
                     owner,
                     date: wizardData.date,
-                    billingMonth: billingYM,
+                    billingMonth: wizardData.date.slice(0, 7),
                     desc: wizardData.desc,
                     amount: wizardData.amount,
                     category: wizardData.category,
                     tag: wizardData.tag,
                     method: wizardData.method,
-                    cardName: ''
+                    cardId: '',
+                    cardName: '',
+                    installmentIndex: 1,
+                    installmentTotal: 1
                 });
             }
 
             closeModal('modal-expense-wizard');
-            await saveState();
+            saveState();
+            renderAll();
         }
 
         function deleteTransaction(id) {
             appState.transactions = appState.transactions.filter(t => t.id !== id);
             saveState();
+            renderAll();
         }
 
+        // --- EDIT PAST TRANSACTIONS ---
         function openEditTransactionModal(id) {
-            const tx = (appState.transactions || []).find(t => t.id === id);
+            const tx = appState.transactions.find(t => t.id === id);
             if (!tx) return;
 
             document.getElementById('edit-tx-id').value = tx.id;
             document.getElementById('edit-tx-owner').value = tx.owner || 'guilherme';
-            document.getElementById('edit-tx-amount').value = Number(tx.amount).toFixed(2);
+            document.getElementById('edit-tx-amount').value = tx.amount;
             document.getElementById('edit-tx-date').value = tx.date;
             document.getElementById('edit-tx-billing-month').value = tx.billingMonth || tx.date.slice(0, 7);
-            document.getElementById('edit-tx-desc').value = tx.desc || '';
+            document.getElementById('edit-tx-desc').value = tx.desc;
             document.getElementById('edit-tx-tag').value = tx.tag || '';
             document.getElementById('edit-tx-method').value = tx.method || 'pix';
 
             const catSel = document.getElementById('edit-tx-category');
-            catSel.innerHTML = appState.categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
-            if (![...catSel.options].some(o => o.value === tx.category)) {
-                catSel.innerHTML += `<option value="${tx.category}">${tx.category}</option>`;
-            }
+            const hasCurrentCat = appState.categories.some(c => c.name === tx.category);
+            catSel.innerHTML = [
+                ...(!hasCurrentCat && tx.category ? [`<option value="${tx.category}">${tx.category}</option>`] : []),
+                ...appState.categories.map(c => `<option value="${c.name}">${c.name}</option>`)
+            ].join('');
             catSel.value = tx.category;
 
             const cardSel = document.getElementById('edit-tx-card');
-            cardSel.innerHTML = appState.cards.map(c => `<option value="${c.name}">${c.name} (Fecha dia ${c.closingDay})</option>`).join('');
-            if (tx.cardName && ![...cardSel.options].some(o => o.value === tx.cardName)) {
-                cardSel.innerHTML += `<option value="${tx.cardName}">${tx.cardName}</option>`;
-            }
-            if (tx.cardName) cardSel.value = tx.cardName;
+            cardSel.innerHTML = appState.cards.map(c => `<option value="${c.id}">${c.name} (Fecha dia ${c.closingDay})</option>`).join('');
+            if (tx.cardId) cardSel.value = tx.cardId;
+
+            toggleEditCardField();
 
             const siblings = tx.groupId ? appState.transactions.filter(t => t.groupId === tx.groupId) : [];
             const groupWrap = document.getElementById('edit-tx-group-wrap');
             const applyGroupChk = document.getElementById('edit-tx-apply-group');
-            if (siblings.length > 1) {
-                groupWrap.classList.remove('hidden');
-                applyGroupChk.checked = false;
-            } else {
-                groupWrap.classList.add('hidden');
-                applyGroupChk.checked = false;
-            }
+            applyGroupChk.checked = false;
+            groupWrap.classList.toggle('hidden', siblings.length <= 1);
 
-            toggleEditCardField(false);
             openModal('modal-edit-transaction');
         }
 
-        function toggleEditCardField(recalcMonth = true) {
+        function toggleEditCardField() {
             const method = document.getElementById('edit-tx-method').value;
             document.getElementById('edit-tx-card-wrap').classList.toggle('hidden', method !== 'credit');
-            if (recalcMonth) updateEditBillingMonthHint();
+            updateEditBillingMonthHint();
         }
 
         function updateEditBillingMonthHint() {
@@ -2072,311 +1971,439 @@
             if (!dateVal) return;
 
             if (method === 'credit') {
-                const cardName = document.getElementById('edit-tx-card').value;
-                const card = appState.cards.find(c => c.name === cardName) || { closingDay: 10 };
-                document.getElementById('edit-tx-billing-month').value = computeBillingStartMonth(dateVal, card.closingDay);
+                const cardId = document.getElementById('edit-tx-card').value;
+                const card = appState.cards.find(c => c.id === cardId);
+                if (card) {
+                    document.getElementById('edit-tx-billing-month').value = calculateBillingMonth(dateVal, card.closingDay);
+                }
             } else {
                 document.getElementById('edit-tx-billing-month').value = dateVal.slice(0, 7);
             }
         }
 
-        async function saveEditedTransaction(e) {
+        function saveEditedTransaction(e) {
             e.preventDefault();
             const id = document.getElementById('edit-tx-id').value;
-            const tx = (appState.transactions || []).find(t => t.id === id);
-            if (!tx) return;
+            const txIndex = appState.transactions.findIndex(t => t.id === id);
+            if (txIndex === -1) return;
 
-            const newOwner = document.getElementById('edit-tx-owner').value;
-            const newAmount = parseFloat(document.getElementById('edit-tx-amount').value);
-            const newDate = document.getElementById('edit-tx-date').value;
-            const newBillingMonth = document.getElementById('edit-tx-billing-month').value || newDate.slice(0, 7);
-            const newDesc = document.getElementById('edit-tx-desc').value.trim();
-            const newCategory = document.getElementById('edit-tx-category').value;
-            const newTag = document.getElementById('edit-tx-tag').value.trim().replace(/^#/, '');
-            const newMethod = document.getElementById('edit-tx-method').value;
-            const newCardName = newMethod === 'credit' ? document.getElementById('edit-tx-card').value : '';
-            const applyGroup = document.getElementById('edit-tx-apply-group').checked;
+            const original = appState.transactions[txIndex];
+            const owner = document.getElementById('edit-tx-owner').value;
+            const amount = parseFloat(document.getElementById('edit-tx-amount').value);
+            const date = document.getElementById('edit-tx-date').value;
+            const billingMonth = document.getElementById('edit-tx-billing-month').value || date.slice(0, 7);
+            const desc = document.getElementById('edit-tx-desc').value.trim();
+            const category = document.getElementById('edit-tx-category').value;
+            const tag = document.getElementById('edit-tx-tag').value.trim().replace(/^#/, '');
+            const method = document.getElementById('edit-tx-method').value;
+            const cardId = method === 'credit' ? document.getElementById('edit-tx-card').value : '';
+            const cardObj = method === 'credit' ? appState.cards.find(c => c.id === cardId) : null;
+            const cardName = cardObj ? cardObj.name : '';
 
-            if (!newAmount || newAmount <= 0 || !newDesc || !newDate) {
-                alert('Preencha valor, data e descrição corretamente.');
-                return;
-            }
+            if (!amount || amount <= 0 || !desc || !date) return;
 
-            if (applyGroup && tx.groupId) {
-                appState.transactions.forEach(item => {
-                    if (item.groupId === tx.groupId) {
-                        item.owner = newOwner;
-                        item.amount = newAmount;
-                        item.category = newCategory;
-                        item.tag = newTag;
-                        item.method = newMethod;
-                        item.cardName = newCardName;
-                        if (item.id === tx.id) {
-                            item.date = newDate;
-                            item.billingMonth = newBillingMonth;
-                            item.desc = newDesc;
-                        }
-                    }
+            const applyToGroup = document.getElementById('edit-tx-apply-group').checked && original.groupId;
+
+            if (applyToGroup) {
+                appState.transactions = appState.transactions.map(item => {
+                    if (item.groupId !== original.groupId) return item;
+                    return {
+                        ...item,
+                        owner,
+                        amount,
+                        category,
+                        tag,
+                        method,
+                        cardId,
+                        cardName,
+                        ...(item.id === id ? { date, billingMonth, desc } : {})
+                    };
                 });
             } else {
-                tx.owner = newOwner;
-                tx.amount = newAmount;
-                tx.date = newDate;
-                tx.billingMonth = newBillingMonth;
-                tx.desc = newDesc;
-                tx.category = newCategory;
-                tx.tag = newTag;
-                tx.method = newMethod;
-                tx.cardName = newCardName;
+                appState.transactions[txIndex] = {
+                    ...original,
+                    owner,
+                    amount,
+                    date,
+                    billingMonth,
+                    desc,
+                    category,
+                    tag,
+                    method,
+                    cardId,
+                    cardName
+                };
             }
 
             closeModal('modal-edit-transaction');
-            await saveState();
+            saveState();
+            renderAll();
         }
 
-        // --- MODALS ---
-        function openModal(id) {
-            const el = document.getElementById(id);
-            if (el) el.classList.remove('hidden');
-            if (id === 'modal-firebase-setup') {
-                document.getElementById('firebase-config-textarea').value = localStorage.getItem(FB_CFG_KEY) || JSON.stringify(EMBEDDED_FIREBASE_CONFIG, null, 2);
-            }
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-        }
-
-        function closeModal(id) {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('hidden');
-        }
-
-        // --- RENDERING & METRICS ---
+        // --- RENDERING ---
         function getMonthTransactions(ym, userFilter = 'all') {
-            return (appState.transactions || []).filter(t => {
+            return appState.transactions.filter(t => {
                 const matchMonth = (t.billingMonth || t.date.slice(0, 7)) === ym;
                 const matchUser = userFilter === 'all' || t.owner === userFilter;
                 return matchMonth && matchUser;
             });
         }
 
-        function renderAll() {
-            const monthLabel = formatMonthLabel(currentMonth);
-            const curDisplay = document.getElementById('current-month-display');
-            if (curDisplay) curDisplay.textContent = monthLabel;
+        function renderTransactionItemHTML(t) {
+            const isAyla = t.owner === 'ayla';
+            const badgeClass = isAyla ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-[#F4D078]';
+            const methodBadge = t.method === 'credit'
+                ? `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/70 text-[10px] font-bold">${t.cardName || 'Crédito'}</span>`
+                : t.method === 'pix'
+                    ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-[10px] font-bold">Pix / Débito</span>`
+                    : `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold">Dinheiro</span>`;
 
-            const heroCards = document.getElementById('hero-cards-count');
-            if (heroCards) heroCards.textContent = appState.cards.length;
+            return `
+            <div class="py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-xl ${badgeClass} font-extrabold text-xs flex items-center justify-center shrink-0">
+                        ${isAyla ? 'A' : 'G'}
+                    </span>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-sm font-bold text-slate-900 truncate">${t.desc}</span>
+                            ${t.tag ? `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">#${t.tag}</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mt-0.5 flex-wrap">
+                            <span>${t.date.split('-').reverse().join('/')}</span>
+                            <span>•</span>
+                            <span class="font-medium text-slate-700">${t.category}</span>
+                            ${methodBadge}
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-extrabold text-slate-900 sensitive-val mr-1">${formatBRL(t.amount)}</span>
+                    <button onclick="openEditTransactionModal('${t.id}')" title="Editar lançamento" class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-700 hover:bg-emerald-50 transition">
+                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="deleteTransaction('${t.id}')" title="Excluir lançamento" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>`;
+        }
+
+        function renderDashboard() {
+            document.getElementById('current-month-display').textContent = formatMonthLabel(currentMonth);
+            document.getElementById('hero-cards-count').textContent = appState.cards.length;
 
             const inc = getMonthIncome(currentMonth);
-            const inG = document.getElementById('input-income-guilherme');
-            const inA = document.getElementById('input-income-ayla');
-            if (inG && document.activeElement !== inG) inG.value = inc.baseGuilherme.toFixed(2);
-            if (inA && document.activeElement !== inA) inA.value = inc.baseAyla.toFixed(2);
-
-            const combEl = document.getElementById('kpi-combined-income');
-            if (combEl) combEl.textContent = formatBRL(inc.total);
+            document.getElementById('input-income-guilherme').value = inc.baseG;
+            document.getElementById('input-income-ayla').value = inc.baseA;
+            document.getElementById('kpi-combined-income').textContent = formatBRL(inc.total);
 
             const allMonthTx = getMonthTransactions(currentMonth, 'all');
             const filteredTx = getMonthTransactions(currentMonth, dashboardUserFilter);
 
-            const spentG = allMonthTx.filter(t => t.owner === 'guilherme').reduce((s, t) => s + Number(t.amount), 0);
-            const spentA = allMonthTx.filter(t => t.owner === 'ayla').reduce((s, t) => s + Number(t.amount), 0);
-            const spentFiltered = filteredTx.reduce((s, t) => s + Number(t.amount), 0);
+            const totalG = allMonthTx.filter(t => t.owner === 'guilherme').reduce((s, t) => s + Number(t.amount), 0);
+            const totalA = allMonthTx.filter(t => t.owner === 'ayla').reduce((s, t) => s + Number(t.amount), 0);
+            const totalShown = filteredTx.reduce((s, t) => s + Number(t.amount), 0);
 
-            const baseIncomeForScope = dashboardUserFilter === 'guilherme' ? inc.guilherme : (dashboardUserFilter === 'ayla' ? inc.ayla : inc.total);
-            const commitmentPct = baseIncomeForScope > 0 ? (spentFiltered / baseIncomeForScope) * 100 : 0;
-            const balance = baseIncomeForScope - spentFiltered;
+            const relevantIncome = dashboardUserFilter === 'guilherme' ? inc.guilherme
+                : dashboardUserFilter === 'ayla' ? inc.ayla
+                : inc.total;
 
-            const spentLabel = document.getElementById('kpi-spent-label');
-            if (spentLabel) {
-                spentLabel.textContent = dashboardUserFilter === 'guilherme'
-                    ? 'Total de Gastos (Guilherme)'
-                    : (dashboardUserFilter === 'ayla' ? 'Total de Gastos (Ayla)' : 'Total de Gastos (Casal)');
-            }
-            document.getElementById('kpi-total-spent').textContent = formatBRL(spentFiltered);
-            document.getElementById('kpi-spent-guilherme').textContent = formatBRL(spentG);
-            document.getElementById('kpi-spent-ayla').textContent = formatBRL(spentA);
+            document.getElementById('kpi-spent-label').textContent = dashboardUserFilter === 'guilherme'
+                ? 'Total de Gastos (Guilherme)'
+                : dashboardUserFilter === 'ayla'
+                    ? 'Total de Gastos (Ayla)'
+                    : 'Total de Gastos (Casal)';
 
-            document.getElementById('kpi-commitment-pct').textContent = commitmentPct.toFixed(1).replace('.', ',') + '%';
+            document.getElementById('kpi-total-spent').textContent = formatBRL(totalShown);
+            document.getElementById('kpi-spent-guilherme').textContent = formatBRL(totalG);
+            document.getElementById('kpi-spent-ayla').textContent = formatBRL(totalA);
+
+            const pct = relevantIncome > 0 ? (totalShown / relevantIncome) * 100 : 0;
+            document.getElementById('kpi-commitment-pct').textContent = pct.toFixed(1).replace('.', ',') + '%';
             const bar = document.getElementById('kpi-commitment-bar');
-            const badge = document.getElementById('kpi-commitment-badge');
-            if (bar && badge) {
-                bar.style.width = `${Math.min(100, commitmentPct)}%`;
-                if (commitmentPct < 60) {
-                    bar.className = 'h-full bg-emerald-600 rounded-full transition-all duration-300';
-                    badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
-                    badge.textContent = 'Saudável';
-                } else if (commitmentPct < 80) {
-                    bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
-                    badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
-                    badge.textContent = 'Atenção';
-                } else {
-                    bar.className = 'h-full bg-rose-600 rounded-full transition-all duration-300';
-                    badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800';
-                    badge.textContent = 'Crítico';
-                }
+            const badge = document.getElementById('kpi-health-badge');
+            bar.style.width = `${Math.min(100, pct)}%`;
+
+            if (pct <= 65) {
+                bar.className = 'h-full bg-emerald-600 rounded-full transition-all duration-300';
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                badge.textContent = 'Saudável';
+            } else if (pct <= 85) {
+                bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                badge.textContent = 'Atenção';
+            } else {
+                bar.className = 'h-full bg-rose-600 rounded-full transition-all duration-300';
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800';
+                badge.textContent = 'Elevado';
             }
 
-            const balEl = document.getElementById('kpi-balance');
-            if (balEl) {
-                balEl.textContent = formatBRL(balance);
-                balEl.className = `text-2xl sm:text-3xl font-extrabold mt-2 sensitive-val ${balance >= 0 ? 'text-[#173326]' : 'text-rose-600'}`;
-            }
+            const remaining = relevantIncome - totalShown;
+            const remEl = document.getElementById('kpi-remaining-balance');
+            remEl.textContent = formatBRL(remaining);
+            remEl.className = `text-2xl sm:text-3xl font-extrabold mt-2 sensitive-val ${remaining >= 0 ? 'text-[#173326]' : 'text-rose-600'}`;
 
-            renderRecentLists(filteredTx);
-            renderTransactionsTab();
-            renderFutureTab();
-            renderIncomeTab();
-            renderManageTab();
+            // Recent transactions
+            const recentBox = document.getElementById('dashboard-recent-transactions');
+            const sorted = [...filteredTx].sort((a, b) => b.date.localeCompare(a.date));
+            recentBox.innerHTML = sorted.length
+                ? sorted.slice(0, 6).map(renderTransactionItemHTML).join('')
+                : `<div class="py-8 text-center text-xs text-slate-400">Nenhum gasto lançado neste mês ainda. Clique em <strong>Novo Lançamento</strong> para começar.</div>`;
+
             renderCharts(filteredTx, allMonthTx, inc);
-
-            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
-        function renderTransactionRowHTML(tx) {
-            const isAyla = tx.owner === 'ayla';
-            const methodText = tx.method === 'credit' ? `Crédito • ${tx.cardName || 'Cartão'}` : (tx.method === 'pix' ? 'Pix / Débito' : 'Dinheiro');
-            return `
-                <div class="py-3 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <span class="w-8 h-8 rounded-xl ${isAyla ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-[#F4D078]'} font-extrabold text-xs flex items-center justify-center shrink-0">
-                            ${isAyla ? 'A' : 'G'}
-                        </span>
-                        <div class="min-w-0">
-                            <div class="text-sm font-bold text-slate-900 truncate flex items-center gap-2">
-                                <span>${tx.desc}</span>
-                                ${tx.tag ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-bold">#${tx.tag}</span>` : ''}
-                            </div>
-                            <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-1.5 mt-0.5">
-                                <span class="font-semibold text-slate-700">${tx.category}</span>
-                                <span>•</span>
-                                <span>${methodText}</span>
-                                <span>•</span>
-                                <span>${tx.date.split('-').reverse().join('/')}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 shrink-0">
-                        <span class="text-sm font-extrabold text-slate-900 sensitive-val">${formatBRL(tx.amount)}</span>
-                        <button onclick="openEditTransactionModal('${tx.id}')" title="Editar lançamento" class="p-1.5 text-slate-400 hover:text-emerald-700 transition">
-                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                        </button>
-                        <button onclick="deleteTransaction('${tx.id}')" title="Excluir" class="p-1.5 text-slate-400 hover:text-rose-600 transition">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
+        function renderCharts(filteredTx, allMonthTx, inc) {
+            if (typeof Chart === 'undefined') return;
 
-        function renderRecentLists(filteredTx) {
-            const dashList = document.getElementById('dashboard-recent-transactions');
-            if (dashList) {
-                const items = [...filteredTx].reverse().slice(0, 6);
-                dashList.innerHTML = items.length
-                    ? items.map(renderTransactionRowHTML).join('')
-                    : '<div class="py-8 text-center text-xs text-slate-400">Nenhum lançamento registrado neste mês ainda. Clique em <strong>Novo Lançamento</strong> para começar.</div>';
+            const buildInteractivePieTooltip = (hasData) => ({
+                callbacks: {
+                    label: (ctx) => {
+                        if (!hasData) return ' Sem lançamentos';
+                        if (privacyMode) return ` ${ctx.label}: R$ •••••`;
+                        const val = Number(ctx.parsed || 0);
+                        const total = ctx.dataset.data.reduce((a, b) => a + Number(b), 0) || 1;
+                        const pct = ((val / total) * 100).toFixed(1).replace('.', ',');
+                        return ` ${ctx.label}: ${formatBRL(val)} (${pct}%)`;
+                    }
+                }
+            });
+
+            // 1. Pizza Interativa: Gastos por Categoria (clique filtra no extrato)
+            const catMap = {};
+            filteredTx.forEach(t => {
+                catMap[t.category] = (catMap[t.category] || 0) + Number(t.amount);
+            });
+            const catLabels = Object.keys(catMap);
+            const catValues = Object.values(catMap);
+            const hasCatData = catValues.length > 0;
+
+            const ctxCat = document.getElementById('chart-categories');
+            if (ctxCat) {
+                if (charts.categories) charts.categories.destroy();
+                charts.categories = new Chart(ctxCat, {
+                    type: 'pie',
+                    data: {
+                        labels: hasCatData ? catLabels : ['Sem gastos'],
+                        datasets: [{
+                            data: hasCatData ? catValues : [1],
+                            backgroundColor: hasCatData
+                                ? ['#173326', '#059669', '#D97706', '#0F172A', '#10B981', '#F59E0B', '#334155', '#6EE7B7']
+                                : ['#E2E8F0'],
+                            borderColor: '#FFFFFF',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        onClick: (_, elements) => {
+                            if (!hasCatData || !elements.length) return;
+                            const chosenCat = catLabels[elements[0].index];
+                            switchTab('transactions');
+                            const sel = document.getElementById('tx-filter-category');
+                            if (sel) {
+                                sel.value = chosenCat;
+                                renderTransactionsTab();
+                            }
+                        },
+                        plugins: {
+                            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
+                            tooltip: buildInteractivePieTooltip(hasCatData)
+                        }
+                    }
+                });
+            }
+
+            // 2. Pizza Interativa: Formas de Pagamento (clique filtra no extrato)
+            const methodKeys = ['credit', 'pix', 'cash'];
+            const methodNames = ['Cartão de Crédito', 'Pix / Débito', 'Dinheiro'];
+            const methodVals = methodKeys.map(m =>
+                filteredTx.filter(t => t.method === m).reduce((s, t) => s + Number(t.amount), 0)
+            );
+            const hasMethodData = methodVals.some(v => v > 0);
+
+            const ctxMethod = document.getElementById('chart-payment-methods');
+            if (ctxMethod) {
+                if (charts.paymentMethods) charts.paymentMethods.destroy();
+                charts.paymentMethods = new Chart(ctxMethod, {
+                    type: 'pie',
+                    data: {
+                        labels: hasMethodData ? methodNames : ['Sem gastos'],
+                        datasets: [{
+                            data: hasMethodData ? methodVals : [1],
+                            backgroundColor: hasMethodData
+                                ? ['#173326', '#059669', '#E5C267']
+                                : ['#E2E8F0'],
+                            borderColor: '#FFFFFF',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        onClick: (_, elements) => {
+                            if (!hasMethodData || !elements.length) return;
+                            const chosenMethod = methodKeys[elements[0].index];
+                            switchTab('transactions');
+                            const sel = document.getElementById('tx-filter-method');
+                            if (sel) {
+                                sel.value = chosenMethod;
+                                renderTransactionsTab();
+                            }
+                        },
+                        plugins: {
+                            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
+                            tooltip: buildInteractivePieTooltip(hasMethodData)
+                        }
+                    }
+                });
+            }
+
+            // 3. Pizza Interativa: Divisão Guilherme vs. Ayla (clique alterna perfil)
+            const totalG = allMonthTx.filter(t => t.owner === 'guilherme').reduce((s, t) => s + Number(t.amount), 0);
+            const totalA = allMonthTx.filter(t => t.owner === 'ayla').reduce((s, t) => s + Number(t.amount), 0);
+            const hasCoupleData = (totalG + totalA) > 0;
+
+            const ctxCouple = document.getElementById('chart-couple-pie');
+            if (ctxCouple) {
+                if (charts.couplePie) charts.couplePie.destroy();
+                charts.couplePie = new Chart(ctxCouple, {
+                    type: 'pie',
+                    data: {
+                        labels: hasCoupleData ? ['Guilherme', 'Ayla'] : ['Sem gastos'],
+                        datasets: [{
+                            data: hasCoupleData ? [totalG, totalA] : [1],
+                            backgroundColor: hasCoupleData
+                                ? ['#0F172A', '#059669']
+                                : ['#E2E8F0'],
+                            borderColor: '#FFFFFF',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        onClick: (_, elements) => {
+                            if (!hasCoupleData || !elements.length) return;
+                            const targetProfile = elements[0].index === 0 ? 'guilherme' : 'ayla';
+                            setDashboardUserFilter(dashboardUserFilter === targetProfile ? 'all' : targetProfile);
+                        },
+                        plugins: {
+                            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
+                            tooltip: buildInteractivePieTooltip(hasCoupleData)
+                        }
+                    }
+                });
             }
         }
 
         function renderTransactionsTab() {
-            const catFilterEl = document.getElementById('tx-filter-category');
-            if (catFilterEl) {
-                const prevVal = catFilterEl.value;
-                catFilterEl.innerHTML = '<option value="all">Todas Categorias</option>' +
-                    appState.categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
-                if ([...catFilterEl.options].some(o => o.value === prevVal)) catFilterEl.value = prevVal;
-            }
+            const catSel = document.getElementById('tx-filter-category');
+            const prevCat = catSel.value;
+            catSel.innerHTML = `<option value="all">Todas Categorias</option>` +
+                appState.categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+            if ([...catSel.options].some(o => o.value === prevCat)) catSel.value = prevCat;
 
-            const query = (document.getElementById('tx-search-input')?.value || '').toLowerCase().trim();
-            const userF = document.getElementById('tx-filter-user')?.value || 'all';
-            const catF = document.getElementById('tx-filter-category')?.value || 'all';
-            const methodF = document.getElementById('tx-filter-method')?.value || 'all';
-            const allMonths = document.getElementById('search-all-months')?.checked || false;
+            const q = document.getElementById('tx-search-input').value.trim().toLowerCase();
+            const uFilter = document.getElementById('tx-filter-user').value;
+            const cFilter = catSel.value;
+            const mFilter = document.getElementById('tx-filter-method').value;
+            const allMonths = document.getElementById('search-all-months').checked;
 
-            const list = (appState.transactions || []).filter(t => {
-                if (!allMonths && (t.billingMonth || t.date.slice(0, 7)) !== currentMonth) return false;
-                if (userF !== 'all' && t.owner !== userF) return false;
-                if (catF !== 'all' && t.category !== catF) return false;
-                if (methodF !== 'all' && t.method !== methodF) return false;
-                if (query) {
-                    const hay = `${t.desc} ${t.category} ${t.tag || ''} ${t.cardName || ''} ${t.owner}`.toLowerCase();
-                    if (!hay.includes(query)) return false;
-                }
-                return true;
-            }).reverse();
+            const list = appState.transactions.filter(t => {
+                const matchMonth = allMonths || (t.billingMonth || t.date.slice(0, 7)) === currentMonth;
+                const matchUser = uFilter === 'all' || t.owner === uFilter;
+                const matchCat = cFilter === 'all' || t.category === cFilter;
+                const matchMethod = mFilter === 'all' || t.method === mFilter;
+                const hay = `${t.desc} ${t.category} ${t.tag || ''} ${t.cardName || ''}`.toLowerCase();
+                const matchQ = !q || hay.includes(q);
+                return matchMonth && matchUser && matchCat && matchMethod && matchQ;
+            }).sort((a, b) => b.date.localeCompare(a.date));
 
-            const countEl = document.getElementById('tx-search-count');
-            if (countEl) countEl.textContent = `${list.length} lançamento(s)`;
-
-            const container = document.getElementById('transactions-full-list');
-            if (container) {
-                container.innerHTML = list.length
-                    ? list.map(renderTransactionRowHTML).join('')
-                    : '<div class="py-8 text-center text-xs text-slate-400">Nenhum lançamento encontrado para os filtros selecionados.</div>';
-            }
+            document.getElementById('tx-search-count').textContent = `${list.length} lançamento(s)`;
+            const box = document.getElementById('transactions-full-list');
+            box.innerHTML = list.length
+                ? list.map(renderTransactionItemHTML).join('')
+                : `<div class="py-10 text-center text-xs text-slate-400">Nenhum lançamento encontrado com esses filtros.</div>`;
+            if (window.lucide) lucide.createIcons();
         }
 
         function renderFutureTab() {
-            const tbody = document.getElementById('future-table-body');
-            if (!tbody) return;
-
-            const rows = [];
-            for (let i = 0; i < 12; i++) {
-                const ym = addMonthsToYM(currentMonth, i);
+            const months = Array.from({ length: 12 }, (_, i) => addMonthsToYM(currentMonth, i));
+            const rows = months.map(ym => {
                 const inc = getMonthIncome(ym).total;
                 const spent = getMonthTransactions(ym, 'all').reduce((s, t) => s + Number(t.amount), 0);
                 const pct = inc > 0 ? (spent / inc) * 100 : 0;
-                const bal = inc - spent;
-                rows.push({ ym, inc, spent, pct, bal });
-            }
+                return { ym, inc, spent, pct, free: inc - spent };
+            });
 
+            const tbody = document.getElementById('future-table-body');
             tbody.innerHTML = rows.map(r => `
                 <tr>
-                    <td class="py-3 px-2 font-bold text-slate-800 capitalize">${formatMonthLabel(r.ym)}</td>
-                    <td class="py-3 px-2 text-slate-600 sensitive-val">${formatBRL(r.inc)}</td>
+                    <td class="py-3 px-2 font-bold capitalize text-slate-800">${formatMonthLabel(r.ym)}</td>
+                    <td class="py-3 px-2 font-semibold text-slate-600 sensitive-val">${formatBRL(r.inc)}</td>
                     <td class="py-3 px-2 font-bold text-slate-900 sensitive-val">${formatBRL(r.spent)}</td>
                     <td class="py-3 px-2">
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${r.pct < 60 ? 'bg-emerald-100 text-emerald-800' : (r.pct < 80 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800')}">
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${r.pct > 80 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">
                             ${r.pct.toFixed(1).replace('.', ',')}%
                         </span>
                     </td>
-                    <td class="py-3 px-2 text-right font-extrabold ${r.bal >= 0 ? 'text-emerald-800' : 'text-rose-600'} sensitive-val">${formatBRL(r.bal)}</td>
+                    <td class="py-3 px-2 text-right font-extrabold ${r.free >= 0 ? 'text-emerald-800' : 'text-rose-600'} sensitive-val">${formatBRL(r.free)}</td>
                 </tr>
             `).join('');
 
             if (typeof Chart !== 'undefined') {
-                const ctx = document.getElementById('chart-future-commitment');
-                if (ctx) {
-                    if (charts.futureCommitment) charts.futureCommitment.destroy();
-                    charts.futureCommitment = new Chart(ctx, {
-                        type: 'bar',
+                // Pizza Interativa: Parcelas Futuras por Cartão (próximos 12 meses)
+                const futureCardMap = {};
+                months.forEach(ym => {
+                    getMonthTransactions(ym, 'all').filter(t => t.method === 'credit').forEach(t => {
+                        const label = t.cardName || 'Cartão';
+                        futureCardMap[label] = (futureCardMap[label] || 0) + Number(t.amount);
+                    });
+                });
+                const fCardLabels = Object.keys(futureCardMap);
+                const fCardVals = Object.values(futureCardMap);
+                const hasFCard = fCardVals.length > 0;
+
+                const ctxFuturePie = document.getElementById('chart-future-cards-pie');
+                if (ctxFuturePie) {
+                    if (charts.futureCardsPie) charts.futureCardsPie.destroy();
+                    charts.futureCardsPie = new Chart(ctxFuturePie, {
+                        type: 'pie',
                         data: {
-                            labels: rows.map(r => formatMonthLabel(r.ym).slice(0, 3) + '/' + r.ym.slice(2, 4)),
-                            datasets: [
-                                {
-                                    label: 'Faturas & Gastos (R$)',
-                                    data: rows.map(r => r.spent),
-                                    backgroundColor: '#173326',
-                                    borderRadius: 8,
-                                    yAxisID: 'y'
-                                },
-                                {
-                                    label: 'Comprometimento (%)',
-                                    data: rows.map(r => Number(r.pct.toFixed(1))),
-                                    type: 'line',
-                                    borderColor: '#D97706',
-                                    backgroundColor: '#D97706',
-                                    tension: 0.3,
-                                    yAxisID: 'y1'
-                                }
-                            ]
+                            labels: hasFCard ? fCardLabels : ['Sem parcelas futuras'],
+                            datasets: [{
+                                data: hasFCard ? fCardVals : [1],
+                                backgroundColor: hasFCard
+                                    ? ['#173326', '#D97706', '#059669', '#0F172A', '#E5C267']
+                                    : ['#E2E8F0'],
+                                borderColor: '#FFFFFF',
+                                borderWidth: 2,
+                                hoverOffset: 10
+                            }]
                         },
                         options: {
                             responsive: true,
                             maintainAspectRatio: false,
-                            scales: {
-                                y: { beginAtZero: true, position: 'left' },
-                                y1: { beginAtZero: true, max: 100, position: 'right', grid: { drawOnChartArea: false } }
+                            plugins: {
+                                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
+                                tooltip: {
+                                    callbacks: {
+                                        label: (ctx) => {
+                                            if (!hasFCard) return ' Sem parcelas';
+                                            if (privacyMode) return ` ${ctx.label}: R$ •••••`;
+                                            const val = Number(ctx.parsed || 0);
+                                            const total = ctx.dataset.data.reduce((a, b) => a + Number(b), 0) || 1;
+                                            const pct = ((val / total) * 100).toFixed(1).replace('.', ',');
+                                            return ` ${ctx.label}: ${formatBRL(val)} (${pct}%)`;
+                                        }
+                                    }
+                                }
                             }
                         }
                     });
@@ -2388,177 +2415,94 @@
             const pMonth = document.getElementById('payslip-month');
             if (pMonth && !pMonth.value) pMonth.value = currentMonth;
 
-            const listEl = document.getElementById('extra-incomes-list');
-            if (!listEl) return;
-            const items = (appState.extraIncomes || []).filter(e => e.month === currentMonth);
-            listEl.innerHTML = items.length ? items.map(e => `
-                <div class="py-3 flex items-center justify-between">
-                    <div>
-                        <div class="text-sm font-bold text-slate-900">${e.desc}</div>
-                        <div class="text-xs text-slate-500">${e.owner === 'ayla' ? 'Ayla' : 'Guilherme'}</div>
+            const extras = (appState.extraIncomes || []).filter(e => e.month === currentMonth);
+            const list = document.getElementById('extra-incomes-list');
+            list.innerHTML = extras.length
+                ? extras.map(item => `
+                    <div class="py-3 flex items-center justify-between">
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">${item.desc}</div>
+                            <div class="text-xs text-slate-500">${item.owner === 'ayla' ? 'Ayla' : 'Guilherme'} • ${formatMonthLabel(item.month)}</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-extrabold text-emerald-800 sensitive-val">+ ${formatBRL(item.amount)}</span>
+                            <button onclick="deleteExtraIncome('${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-sm font-extrabold text-emerald-700 sensitive-val">+ ${formatBRL(e.amount)}</span>
-                        <button onclick="deleteExtraIncome('${e.id}')" class="text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                    </div>
-                </div>
-            `).join('') : '<div class="py-6 text-center text-xs text-slate-400">Nenhuma renda avulsa registrada neste mês.</div>';
+                `).join('')
+                : `<div class="py-6 text-center text-xs text-slate-400">Nenhuma renda avulsa adicionada neste mês.</div>`;
         }
 
         function renderManageTab() {
-            const cardsEl = document.getElementById('cards-list');
-            if (cardsEl) {
-                cardsEl.innerHTML = appState.cards.map(c => `
-                    <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#F9F7F1] border border-slate-200">
-                        <div class="flex items-center gap-3">
-                            <i data-lucide="credit-card" class="w-4 h-4 text-[#173326]"></i>
-                            <div>
-                                <div class="text-xs font-extrabold text-slate-900">${c.name}</div>
-                                <div class="text-[11px] text-slate-500">Fechamento todo dia <strong>${c.closingDay}</strong></div>
-                            </div>
+            const cardsBox = document.getElementById('cards-list');
+            cardsBox.innerHTML = appState.cards.map(c => `
+                <div class="p-3.5 rounded-2xl bg-[#F9F7F1] border border-slate-200 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-[#173326] text-[#F4D078] flex items-center justify-center">
+                            <i data-lucide="credit-card" class="w-4 h-4"></i>
                         </div>
-                        <button onclick="deleteCreditCard('${c.id}')" class="text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">${c.name}</div>
+                            <div class="text-xs text-slate-500">Fechamento dia <strong>${c.closingDay}</strong></div>
+                        </div>
                     </div>
-                `).join('');
-            }
+                    <button onclick="deleteCreditCard('${c.id}')" class="p-1.5 text-slate-400 hover:text-rose-600">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
 
-            const catsEl = document.getElementById('categories-list');
-            if (catsEl) {
-                catsEl.innerHTML = appState.categories.map(c => `
-                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F9F7F1] border border-slate-200 text-xs font-bold text-slate-800">
-                        <span>${c.name}</span>
-                        <button onclick="deleteCategory('${c.id}')" class="text-slate-400 hover:text-rose-600 ml-1">&times;</button>
-                    </div>
-                `).join('');
+            const catsBox = document.getElementById('categories-list');
+            catsBox.innerHTML = appState.categories.map(c => `
+                <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#F9F7F1] border border-slate-200 text-xs font-bold text-slate-800">
+                    <span>${c.name}</span>
+                    <button onclick="deleteCategory('${c.id}')" class="text-slate-400 hover:text-rose-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                </span>
+            `).join('');
+        }
+
+        function renderAll() {
+            renderDashboard();
+            renderTransactionsTab();
+            renderFutureTab();
+            renderIncomeTab();
+            renderManageTab();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // --- MODALS & FIREBASE CONFIG ---
+        function openModal(id) {
+            if (id === 'modal-firebase-setup') {
+                const cfg = getActiveFirebaseConfig();
+                document.getElementById('firebase-config-textarea').value = cfg ? JSON.stringify(cfg, null, 2) : '';
+            }
+            document.getElementById(id)?.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add('hidden');
+        }
+
+        function saveFirebaseConfig() {
+            const raw = document.getElementById('firebase-config-textarea').value.trim();
+            try {
+                let cleaned = raw.replace(/^(const|let|var)?\s*firebaseConfig\s*=\s*/, '').replace(/;$/, '').trim();
+                if (!cleaned.startsWith('{')) cleaned = '{' + cleaned + '}';
+                cleaned = cleaned.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+                const parsed = JSON.parse(cleaned);
+                if (!parsed.apiKey || !parsed.projectId) throw new Error('Campos inválidos');
+                localStorage.setItem(FB_CFG_KEY, JSON.stringify(parsed));
+                closeModal('modal-firebase-setup');
+                location.reload();
+            } catch {
+                showAuthFeedback('Configuração inválida. Verifique o objeto firebaseConfig.');
             }
         }
 
-        function renderCharts(filteredTx, allMonthTx, inc) {
-            if (typeof Chart === 'undefined') return;
-
-            const catMap = {};
-            filteredTx.forEach(t => {
-                catMap[t.category] = (catMap[t.category] || 0) + Number(t.amount);
-            });
-            const catLabels = Object.keys(catMap);
-            const catValues = Object.values(catMap);
-
-            const ctxCat = document.getElementById('chart-categories');
-            if (ctxCat) {
-                if (charts.categories) charts.categories.destroy();
-                charts.categories = new Chart(ctxCat, {
-                    type: 'doughnut',
-                    data: {
-                        labels: catLabels.length ? catLabels : ['Sem gastos'],
-                        datasets: [{
-                            data: catValues.length ? catValues : [1],
-                            backgroundColor: catValues.length
-                                ? ['#173326', '#059669', '#D97706', '#0F172A', '#10B981', '#F59E0B', '#334155', '#6EE7B7']
-                                : ['#E2E8F0'],
-                            borderWidth: 0
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        cutout: '72%',
-                        plugins: {
-                            legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } }
-                        }
-                    }
-                });
-            }
-
-            const catBucketMap = {};
-            appState.categories.forEach(c => { catBucketMap[c.name] = c.bucket; });
-            let ess = 0, life = 0;
-            filteredTx.forEach(t => {
-                const b = catBucketMap[t.category] || 'essential';
-                if (b === 'essential') ess += Number(t.amount);
-                else if (b === 'lifestyle') life += Number(t.amount);
-            });
-            const baseInc = inc.total || 1;
-            const realEss = Number(((ess / baseInc) * 100).toFixed(1));
-            const realLife = Number(((life / baseInc) * 100).toFixed(1));
-            const realFree = Number((Math.max(0, 100 - realEss - realLife)).toFixed(1));
-
-            const ctxRule = document.getElementById('chart-budget-rule');
-            if (ctxRule) {
-                if (charts.budgetRule) charts.budgetRule.destroy();
-                charts.budgetRule = new Chart(ctxRule, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Essenciais (Meta 50%)', 'Estilo de Vida (Meta 30%)', 'Reserva / Livre (Meta 20%)'],
-                        datasets: [
-                            { label: 'Realizado (%)', data: [realEss, realLife, realFree], backgroundColor: '#173326', borderRadius: 8 },
-                            { label: 'Ideal (%)', data: [50, 30, 20], backgroundColor: '#CBD5E1', borderRadius: 8 }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: { y: { beginAtZero: true, max: 100 } }
-                    }
-                });
-            }
-
-            const sumBy = (owner, method) => allMonthTx
-                .filter(t => t.owner === owner && t.method === method)
-                .reduce((s, t) => s + Number(t.amount), 0);
-
-            const ctxUsers = document.getElementById('chart-users');
-            if (ctxUsers) {
-                if (charts.users) charts.users.destroy();
-                charts.users = new Chart(ctxUsers, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Guilherme', 'Ayla'],
-                        datasets: [
-                            { label: 'Pix / Débito', data: [sumBy('guilherme', 'pix'), sumBy('ayla', 'pix')], backgroundColor: '#059669', borderRadius: 6 },
-                            { label: 'Crédito', data: [sumBy('guilherme', 'credit'), sumBy('ayla', 'credit')], backgroundColor: '#173326', borderRadius: 6 },
-                            { label: 'Dinheiro', data: [sumBy('guilherme', 'cash'), sumBy('ayla', 'cash')], backgroundColor: '#D97706', borderRadius: 6 }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } }
-                    }
-                });
-            }
-
-            const trendMonths = [-2, -1, 0, 1, 2, 3].map(d => addMonthsToYM(currentMonth, d));
-            const ctxTrend = document.getElementById('chart-monthly-trend');
-            if (ctxTrend) {
-                if (charts.monthlyTrend) charts.monthlyTrend.destroy();
-                charts.monthlyTrend = new Chart(ctxTrend, {
-                    type: 'bar',
-                    data: {
-                        labels: trendMonths.map(ym => formatMonthLabel(ym).slice(0, 3) + '/' + ym.slice(2, 4)),
-                        datasets: [
-                            {
-                                label: 'Gastos Totais',
-                                data: trendMonths.map(ym => getMonthTransactions(ym, 'all').reduce((s, t) => s + Number(t.amount), 0)),
-                                backgroundColor: '#10B981',
-                                borderRadius: 8
-                            },
-                            {
-                                label: 'Renda Mensal',
-                                data: trendMonths.map(ym => getMonthIncome(ym).total),
-                                type: 'line',
-                                borderColor: '#173326',
-                                backgroundColor: '#173326',
-                                tension: 0.3
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: { y: { beginAtZero: true } }
-                    }
-                });
-            }
+        function clearFirebaseConfig() {
+            localStorage.removeItem(FB_CFG_KEY);
+            location.reload();
         }
 
         // --- EXPOSE HANDLERS TO WINDOW ---
@@ -2599,7 +2543,8 @@
             closeModal,
             saveFirebaseConfig,
             clearFirebaseConfig,
-            renderTransactionsTab
+            renderTransactionsTab,
+            toggleChartCard
         });
 
         // --- INITIALIZATION ---
