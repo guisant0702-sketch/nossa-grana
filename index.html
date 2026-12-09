@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nossa Grana • Guilherme & Ayla</title>
-    <link id="app-manifest" rel="manifest" href="">
+    <link rel="manifest" href="./manifest.json">
     <link id="app-favicon" rel="icon" type="image/png" href="">
     <link id="app-apple-icon" rel="apple-touch-icon" href="">
     <meta name="theme-color" content="#173326">
@@ -1235,36 +1235,6 @@
             if (fav) fav.href = uri;
             if (apple) apple.href = uri;
 
-            // Register immediate data-URI manifest so Chrome Android detects PWA installability before beforeinstallprompt
-            const appScope = location.origin.startsWith('http')
-                ? location.origin + location.pathname.replace(/[^/]*$/, '')
-                : './';
-            const appStartUrl = location.origin.startsWith('http') ? appScope : './';
-
-            const buildManifestHref = (icon192, icon512, type) => {
-                const manifestObj = {
-                    id: appStartUrl,
-                    name: "Nossa Grana • Guilherme & Ayla",
-                    short_name: "Nossa Grana",
-                    description: "Painel Executivo Financeiro da Família",
-                    start_url: appStartUrl,
-                    scope: appScope,
-                    display: "standalone",
-                    orientation: "portrait",
-                    background_color: "#12291E",
-                    theme_color: "#173326",
-                    icons: [
-                        { src: icon192, sizes: "192x192", type, purpose: "any" },
-                        { src: icon512, sizes: "512x512", type, purpose: "any" }
-                    ]
-                };
-                return 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-            };
-
-            const manifestLink = document.getElementById('app-manifest');
-            if (manifestLink) manifestLink.href = buildManifestHref(uri, uri, 'image/svg+xml');
-
-            // Upgrade icons to PNG once rendered
             const img = new Image();
             img.onload = () => {
                 const makePng = (size) => {
@@ -1275,11 +1245,8 @@
                     ctx.drawImage(img, 0, 0, size, size);
                     return c.toDataURL('image/png');
                 };
-                const png192 = makePng(192);
-                const png512 = makePng(512);
-                if (fav) fav.href = png192;
-                if (apple) apple.href = png512;
-                if (manifestLink) manifestLink.href = buildManifestHref(png192, png512, 'image/png');
+                if (fav) fav.href = makePng(192);
+                if (apple) apple.href = makePng(512);
             };
             img.src = uri;
         }
@@ -2784,7 +2751,9 @@
         document.addEventListener('DOMContentLoaded', () => {
             applyAppLogos();
             if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
+                navigator.serviceWorker.getRegistrations().then(regs => {
+                    regs.forEach(reg => reg.unregister());
+                }).catch(() => {});
             }
             initFirebase();
             const savedSession = localStorage.getItem(SESSION_KEY);
